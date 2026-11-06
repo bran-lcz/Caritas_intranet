@@ -1,5 +1,5 @@
 # ============================================================
-# CÁRITAS 2.0 — DATOS DE FORMACIÓN
+# CÁRITAS 2.0 — DATOS DE FORMACIÓN (POSTGRESQL)
 # ============================================================
 
 from datetime import datetime
@@ -53,11 +53,13 @@ def create_course(data: dict) -> int:
                 is_active,
                 created_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
         """, valores)
 
+        row_inserted = cursor.fetchone()
         connection.commit()
-        return cursor.lastrowid
+        return row_inserted["id"] if isinstance(row_inserted, dict) else row_inserted[0]
 
     except Exception:
         connection.rollback()
@@ -104,7 +106,7 @@ def get_course_by_id(course_id: int) -> dict | None:
         row = connection.execute("""
             SELECT *
             FROM courses
-            WHERE id = ?
+            WHERE id = %s
             LIMIT 1
         """, (course_id,)).fetchone()
 
@@ -136,14 +138,14 @@ def update_course(course_id: int, data: dict) -> bool:
         cursor = connection.execute("""
             UPDATE courses
             SET
-                title = ?,
-                category = ?,
-                modality = ?,
-                duration = ?,
-                description = ?,
-                image_url = ?,
-                is_active = ?
-            WHERE id = ?
+                title = %s,
+                category = %s,
+                modality = %s,
+                duration = %s,
+                description = %s,
+                image_url = %s,
+                is_active = %s
+            WHERE id = %s
         """, valores)
 
         connection.commit()
@@ -169,7 +171,7 @@ def delete_course(course_id: int) -> bool:
         cursor = connection.execute("""
             UPDATE courses
             SET is_active = 0
-            WHERE id = ?
+            WHERE id = %s
               AND is_active = 1
         """, (course_id,))
 
@@ -191,7 +193,7 @@ def activate_course(course_id: int) -> bool:
         cursor = connection.execute("""
             UPDATE courses
             SET is_active = 1
-            WHERE id = ?
+            WHERE id = %s
               AND is_active = 0
         """, (course_id,))
 
@@ -224,7 +226,7 @@ def enroll_participant(data: dict) -> int:
         course = connection.execute("""
             SELECT id
             FROM courses
-            WHERE id = ?
+            WHERE id = %s
               AND is_active = 1
             LIMIT 1
         """, (data["course_id"],)).fetchone()
@@ -244,7 +246,8 @@ def enroll_participant(data: dict) -> int:
                 enrollment_status,
                 enrolled_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, 'Pendiente', ?)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, 'Pendiente', %s)
+            RETURNING id
         """, (
             data["course_id"],
             data["first_name"],
@@ -256,8 +259,9 @@ def enroll_participant(data: dict) -> int:
             obtener_fecha_actual(),
         ))
 
+        row_inserted = cursor.fetchone()
         connection.commit()
-        return cursor.lastrowid
+        return row_inserted["id"] if isinstance(row_inserted, dict) else row_inserted[0]
 
     except Exception:
         connection.rollback()
@@ -289,7 +293,7 @@ def get_participants_by_course(
                 enrollment_status,
                 enrolled_at
             FROM course_enrollments
-            WHERE course_id = ?
+            WHERE course_id = %s
             ORDER BY id DESC
         """, (course_id,)).fetchall()
 
