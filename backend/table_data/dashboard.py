@@ -1,4 +1,3 @@
-
 # ============================================================
 # CÁRITAS 2.0 — DATOS DEL DASHBOARD GENERAL
 # ============================================================
@@ -21,7 +20,7 @@ def get_dashboard_metrics(house: str | None = None) -> dict:
         # FILTROS
         # ----------------------------------------------------
 
-        user_filter = "WHERE house = ?" if house else ""
+        user_filter = "WHERE house = %s" if house else ""
         user_params = (house,) if house else ()
 
         # ----------------------------------------------------
@@ -106,7 +105,7 @@ def get_dashboard_metrics(house: str | None = None) -> dict:
             FROM inventory_movements im
             JOIN products p ON p.id = im.product_id
             """
-            + ("WHERE p.house = ?" if house else ""),
+            + ("WHERE p.house = %s" if house else ""),
             user_params,
         ).fetchone()
 
@@ -195,7 +194,7 @@ def get_dashboard_metrics(house: str | None = None) -> dict:
                 SUM(CASE WHEN priority = 'Urgente' THEN 1 ELSE 0 END) AS urgent
             FROM beneficiaries
             WHERE status = 'Activo'
-            {"AND house = ?" if house else ""}
+            {"AND house = %s" if house else ""}
             """,
             user_params,
         ).fetchone()
