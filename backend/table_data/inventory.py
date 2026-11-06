@@ -1,8 +1,6 @@
 # ============================================================
-# CÁRITAS 2.0 - INVENTARIO (OPERACIONES SQLITE)
+# CÁRITAS 2.0 - INVENTARIO (OPERACIONES POSTGRESQL)
 # ============================================================
-
-import sqlite3
 
 from database.database import get_connection
 
@@ -70,10 +68,10 @@ def get_all_products(house: str | None = None) -> list[dict]:
         
         params = []
         if house:
-            query += " WHERE p.house = ?"
+            query += " WHERE p.house = %s"
             params.append(house)
             
-        query += " ORDER BY p.name COLLATE NOCASE ASC, p.id ASC"
+        query += " ORDER BY LOWER(p.name) ASC, p.id ASC"
 
         rows = connection.execute(query, params).fetchall()
 
@@ -120,8 +118,8 @@ def get_product_by_id(
                        ROW_NUMBER() OVER(PARTITION BY product_id ORDER BY id DESC) as rn
                 FROM inventory_movements
             ) AS m ON p.id = m.product_id AND m.rn = 1
-            WHERE p.id = ?
-              AND p.house = ?
+            WHERE p.id = %s
+              AND p.house = %s
         """, (product_id, house)).fetchone()
 
         return _product_from_row(row)
@@ -152,15 +150,12 @@ def create_product(data: dict) -> dict:
 
                 if tipo == "entrada":
                     if base_stock > 0 and cant == 0:
-                        # Caso 1: Stock con número (ej: 70) y cantidad 0 -> Stock se mantiene en 70
                         final_stock = base_stock
                         mov_quantity = base_stock
                     elif base_stock == 0 and cant > 0:
-                        # Caso 2: Cantidad con número (ej: 9) y stock 0 -> Se suman/igualan a 9
                         final_stock = cant
                         mov_quantity = cant
                     else:
-                        # Caso 3: Ambos con números (ej: stock 6 y cantidad 10) -> Se suman (16)
                         final_stock = base_stock + cant
                         mov_quantity = cant
                 elif tipo == "salida":
@@ -180,7 +175,8 @@ def create_product(data: dict) -> dict:
                 expiration_date,
                 observations
             )
-            VALUES (?, ?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            RETURNING id
         """, (
             data["name"],
             data["category"],
@@ -190,7 +186,8 @@ def create_product(data: dict) -> dict:
             data.get("observations"),
         ))
 
-        product_id = cursor.lastrowid
+        row_inserted = cursor.fetchone()
+        product_id = row_inserted["id"] if isinstance(row_inserted, dict) else row_inserted[0]
 
         # Insertar los movimientos con la cantidad calculada correcta
         if movements and isinstance(movements, list):
@@ -205,7 +202,7 @@ def create_product(data: dict) -> dict:
                         movement_date,
                         observations
                     )
-                    VALUES (?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP), ?)
+                    VALUES (%s, %s, %s, %s, %s, COALESCE(%s, CURRENT_TIMESTAMP), %s)
                 """, (
                     product_id,
                     mov.get("movement_type", "entrada"),
@@ -225,7 +222,7 @@ def create_product(data: dict) -> dict:
                     movement_date,
                     observations
                 )
-                VALUES (?, 'entrada', ?, ?, CURRENT_TIMESTAMP, ?)
+                VALUES (%s, 'entrada', %s, %s, CURRENT_TIMESTAMP, %s)
             """, (
                 product_id,
                 base_stock,
@@ -238,7 +235,7 @@ def create_product(data: dict) -> dict:
         row = connection.execute("""
             SELECT *
             FROM products
-            WHERE id = ?
+            WHERE id = %s
         """, (product_id,)).fetchone()
 
         return dict(row)
@@ -250,8 +247,9 @@ def create_product(data: dict) -> dict:
     finally:
         connection.close()
 
+
 # ============================================================
-# UPDATE — ACTUALIZAR PRODUCTO (CON LA MISMA LÓGICA INTELIGENTE DE CREACIÓN)
+# UPDATE — ACTUALIZAR PRODUCTO
 # ============================================================
 
 def update_product(
@@ -264,7 +262,7 @@ def update_product(
     try:
         # 1. Verificar que el producto exista en la sede
         actual = connection.execute("""
-            SELECT * FROM products WHERE id = ? AND house = ?
+            SELECT * FROM products WHERE id = %s AND house = %s
         """, (product_id, house)).fetchone()
 
         if not actual:
@@ -312,18 +310,18 @@ def update_product(
             final_stock = base_stock
 
         # 4. Actualizar la tabla products con el stock calculado
-        cursor = connection.execute("""
+        connection.execute("""
             UPDATE products
             SET
-                name = ?,
-                category = ?,
-                house = ?,
-                stock = ?,
-                expiration_date = ?,
-                observations = ?,
+                name = %s,
+                category = %s,
+                house = %s,
+                stock = %s,
+                expiration_date = %s,
+                observations = %s,
                 updated_at = CURRENT_TIMESTAMP
-            WHERE id = ?
-              AND house = ?
+            WHERE id = %s
+              AND house = %s
         """, (
             nuevo_nombre,
             nueva_categoria,
@@ -347,7 +345,7 @@ def update_product(
                     movement_date,
                     observations
                 )
-                VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP, ?)
+                VALUES (%s, %s, %s, %s, CURRENT_TIMESTAMP, %s)
             """, (
                 product_id,
                 mov.get("movement_type", "entrada"),
@@ -361,7 +359,7 @@ def update_product(
         row = connection.execute("""
             SELECT *
             FROM products
-            WHERE id = ?
+            WHERE id = %s
         """, (product_id,)).fetchone()
 
         return _product_from_row(row)
@@ -382,17 +380,17 @@ def delete_product(product_id: int, house: str) -> bool:
     connection = get_connection()
 
     try:
-        # 1. Borrar primero los movimientos asociados para evitar restricciones de llave foránea
+        # 1. Borrar primero los movimientos asociados
         connection.execute("""
             DELETE FROM inventory_movements
-            WHERE product_id = ?
+            WHERE product_id = %s
         """, (product_id,))
 
         # 2. Borrar el producto de la sede correspondiente
         cursor = connection.execute("""
             DELETE FROM products
-            WHERE id = ?
-              AND house = ?
+            WHERE id = %s
+              AND house = %s
         """, (product_id, house))
 
         connection.commit()
@@ -435,9 +433,9 @@ def get_all_movements(
                 ON b.id = m.beneficiary_id
             LEFT JOIN users AS u
                 ON u.id = m.responsible_user_id
-            WHERE p.house = ?
+            WHERE p.house = %s
             ORDER BY m.movement_date DESC, m.id DESC
-            LIMIT ? OFFSET ?
+            LIMIT %s OFFSET %s
         """, (house, limit, offset)).fetchall()
 
         return [dict(row) for row in rows]
@@ -474,8 +472,8 @@ def get_movement_by_id(
                 ON b.id = m.beneficiary_id
             LEFT JOIN users AS u
                 ON u.id = m.responsible_user_id
-            WHERE m.id = ?
-              AND p.house = ?
+            WHERE m.id = %s
+              AND p.house = %s
         """, (movement_id, house)).fetchone()
 
         return _movement_from_row(row)
@@ -485,7 +483,7 @@ def get_movement_by_id(
 
 
 # ============================================================
-# CREATE — REGISTRAR ENTRADA O SALIDA INDependiente
+# CREATE — REGISTRAR ENTRADA O SALIDA INDEPENDIENTE
 # ============================================================
 
 def create_inventory_movement(data: dict) -> dict | None:
@@ -495,8 +493,8 @@ def create_inventory_movement(data: dict) -> dict | None:
         product = connection.execute("""
             SELECT id, stock, house
             FROM products
-            WHERE id = ?
-              AND house = ?
+            WHERE id = %s
+              AND house = %s
         """, (
             data["product_id"],
             data["house"],
@@ -515,10 +513,10 @@ def create_inventory_movement(data: dict) -> dict | None:
             connection.execute("""
                 UPDATE products
                 SET
-                    stock = stock + ?,
+                    stock = stock + %s,
                     updated_at = CURRENT_TIMESTAMP
-                WHERE id = ?
-                  AND house = ?
+                WHERE id = %s
+                  AND house = %s
             """, (
                 quantity,
                 data["product_id"],
@@ -529,11 +527,11 @@ def create_inventory_movement(data: dict) -> dict | None:
             cursor = connection.execute("""
                 UPDATE products
                 SET
-                    stock = stock - ?,
+                    stock = stock - %s,
                     updated_at = CURRENT_TIMESTAMP
-                WHERE id = ?
-                  AND house = ?
-                  AND stock >= ?
+                WHERE id = %s
+                  AND house = %s
+                  AND stock >= %s
             """, (
                 quantity,
                 data["product_id"],
@@ -558,10 +556,11 @@ def create_inventory_movement(data: dict) -> dict | None:
                 observations
             )
             VALUES (
-                ?, ?, ?, ?, ?,
-                COALESCE(?, CURRENT_TIMESTAMP),
-                ?
+                %s, %s, %s, %s, %s,
+                COALESCE(%s, CURRENT_TIMESTAMP),
+                %s
             )
+            RETURNING id
         """, (
             data["product_id"],
             movement_type,
@@ -572,7 +571,8 @@ def create_inventory_movement(data: dict) -> dict | None:
             data.get("observations"),
         ))
 
-        movement_id = cursor.lastrowid
+        row_inserted = cursor.fetchone()
+        movement_id = row_inserted["id"] if isinstance(row_inserted, dict) else row_inserted[0]
 
         connection.commit()
 
@@ -585,7 +585,7 @@ def create_inventory_movement(data: dict) -> dict | None:
             FROM inventory_movements AS m
             INNER JOIN products AS p
                 ON p.id = m.product_id
-            WHERE m.id = ?
+            WHERE m.id = %s
         """, (movement_id,)).fetchone()
 
         return dict(row) if row else None
@@ -625,8 +625,8 @@ def get_movements_by_product(
                 ON b.id = m.beneficiary_id
             LEFT JOIN users AS u
                 ON u.id = m.responsible_user_id
-            WHERE m.product_id = ?
-              AND p.house = ?
+            WHERE m.product_id = %s
+              AND p.house = %s
             ORDER BY m.movement_date DESC, m.id DESC
         """, (product_id, house)).fetchall()
 
