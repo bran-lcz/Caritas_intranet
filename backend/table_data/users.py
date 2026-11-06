@@ -23,11 +23,17 @@ def create_user(rut: str, name: str, lastname: str, username: str, email: str, p
                 status
             )
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
             """,
             (rut, name, lastname, username, email, password_hash, role, house, status)
         )
+        row = cursor.fetchone()
         connection.commit()
-        return cursor.lastrowid
+        
+        # Obtenemos el ID de forma segura desde el diccionario o tupla devuelta por RETURNING
+        if row:
+            return row["id"] if isinstance(row, dict) else row[0]
+        return None
     finally:
         connection.close()
 
