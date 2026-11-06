@@ -46,7 +46,7 @@ def get_user_by_username(username: str):
             """
             SELECT *
             FROM users
-            WHERE username = ?
+            WHERE username = %s
             """,
             (username,)
         ).fetchone()
@@ -80,7 +80,7 @@ def get_user_by_id(user_id: int):
                 status,
                 created_at
             FROM users
-            WHERE id = ?
+            WHERE id = %s
             """,
             (user_id,)
         ).fetchone()
@@ -140,7 +140,7 @@ def get_users_by_house(house: str):
                 status,
                 created_at
             FROM users
-            WHERE house = ?
+            WHERE house = %s
             ORDER BY id ASC
             """,
             (house,)
@@ -199,7 +199,7 @@ def get_user_password_hash(user_id: int):
             """
             SELECT password_hash
             FROM users
-            WHERE id = ?
+            WHERE id = %s
             """,
             (user_id,)
         )
@@ -230,16 +230,16 @@ def update_user(user_id: int, rut: str, name: str, lastname: str, username: str,
                 """
                 UPDATE users
                 SET
-                    rut = ?,
-                    name = ?,
-                    lastname = ?,
-                    username = ?,
-                    email = ?,
-                    role = ?,
-                    house = ?,
-                    status = ?,
-                    password_hash = ?
-                WHERE id = ?
+                    rut = %s,
+                    name = %s,
+                    lastname = %s,
+                    username = %s,
+                    email = %s,
+                    role = %s,
+                    house = %s,
+                    status = %s,
+                    password_hash = %s
+                WHERE id = %s
                 """,
                 (
                     rut,
@@ -259,15 +259,15 @@ def update_user(user_id: int, rut: str, name: str, lastname: str, username: str,
                 """
                 UPDATE users
                 SET
-                    rut = ?,
-                    name = ?,
-                    lastname = ?,
-                    username = ?,
-                    email = ?,
-                    role = ?,
-                    house = ?,
-                    status = ?
-                WHERE id = ?
+                    rut = %s,
+                    name = %s,
+                    lastname = %s,
+                    username = %s,
+                    email = %s,
+                    role = %s,
+                    house = %s,
+                    status = %s
+                WHERE id = %s
                 """,
                 (
                     rut,
