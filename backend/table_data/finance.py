@@ -36,7 +36,8 @@ def create_generated_document(
                 status,
                 created_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
             """,
             (
                 user_id,
@@ -53,8 +54,10 @@ def create_generated_document(
             ),
         )
 
+        row_inserted = cursor.fetchone()
         connection.commit()
-        return cursor.lastrowid
+        
+        return row_inserted["id"] if isinstance(row_inserted, dict) else row_inserted[0]
 
     except Exception:
         connection.rollback()
@@ -84,7 +87,7 @@ def get_documents_by_user(user_id):
                 created_at,
                 updated_at
             FROM generated_documents
-            WHERE user_id = ?
+            WHERE user_id = %s
             ORDER BY id DESC
             """,
             (user_id,),
@@ -115,8 +118,8 @@ def get_document_by_id_for_user(document_id, user_id):
                 status,
                 created_at
             FROM generated_documents
-            WHERE id = ?
-              AND user_id = ?
+            WHERE id = %s
+              AND user_id = %s
             LIMIT 1
             """,
             (document_id, user_id),
