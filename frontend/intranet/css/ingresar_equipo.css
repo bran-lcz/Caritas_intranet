@@ -1,0 +1,395 @@
+/* =========================================================
+   CÁRITAS 2.0 — INGRESAR EQUIPO
+========================================================= */
+
+.create-equipment-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-bottom: 28px;
+}
+
+/* =========================================================
+   ENCABEZADO Y MIGAS DE NAVEGACIÓN
+========================================================= */
+
+.create-equipment-page .page-header {
+    margin-bottom: 24px;
+}
+
+.create-equipment-page .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.create-equipment-page .breadcrumb a {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.create-equipment-page .breadcrumb a:hover {
+    color: var(--caritas-blue);
+}
+
+.create-equipment-page .breadcrumb-separator {
+    color: #A5AAB3;
+}
+
+.create-equipment-page .breadcrumb-current {
+    color: var(--caritas-blue);
+    font-weight: 600;
+}
+
+.create-equipment-page .page-header h1 {
+    margin: 0 0 6px;
+    color: var(--caritas-blue);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.create-equipment-page .page-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   TARJETA PRINCIPAL
+========================================================= */
+
+.create-equipment-page .form-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* =========================================================
+   SECCIONES
+========================================================= */
+
+.create-equipment-page .form-section {
+    padding: 26px 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.create-equipment-page .form-section-header {
+    margin-bottom: 20px;
+}
+
+.create-equipment-page .form-section-header h2 {
+    margin: 0 0 5px;
+    color: var(--caritas-blue);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.create-equipment-page .form-section-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   REJILLA DE CAMPOS
+========================================================= */
+
+.create-equipment-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.create-equipment-page .form-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.create-equipment-page .input-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.create-equipment-page .input-group > label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.create-equipment-page .input-group input,
+.create-equipment-page .input-group select,
+.create-equipment-page .input-group textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.create-equipment-page .input-group textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.create-equipment-page .input-group input::placeholder,
+.create-equipment-page .input-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.create-equipment-page .input-group input:focus,
+.create-equipment-page .input-group select:focus,
+.create-equipment-page .input-group textarea:focus {
+    border-color: var(--caritas-blue);
+    box-shadow: 0 0 0 3px rgba(52, 61, 104, 0.12);
+}
+
+.create-equipment-page .input-group input:disabled,
+.create-equipment-page .input-group select:disabled {
+    background: #F1F3F6;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.create-equipment-page .input-help {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.create-equipment-page .required-mark {
+    color: #B54747;
+}
+
+/* =========================================================
+   SUBSECCIONES DEL FORMULARIO DINÁMICO
+========================================================= */
+
+.create-equipment-page .dynamic-section {
+    padding: 26px 30px;
+    border-bottom: 1px solid var(--border);
+    animation: equipment-appear 0.2s ease;
+}
+
+.create-equipment-page .dynamic-section:last-child {
+    border-bottom: none;
+}
+
+.create-equipment-page .dynamic-section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.create-equipment-page .dynamic-section-number {
+    display: flex;
+    flex: 0 0 30px;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #EEF0F6;
+    color: var(--caritas-blue);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.create-equipment-page .dynamic-section-header h3 {
+    margin: 0 0 4px;
+    color: var(--caritas-blue);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.create-equipment-page .dynamic-section-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ESTADO INICIAL
+========================================================= */
+
+.create-equipment-page .equipment-empty-state {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 38px 24px;
+    text-align: center;
+}
+
+.create-equipment-page .equipment-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    border: 1px solid #E1E5EF;
+    border-radius: 16px;
+    background: #F4F6FA;
+}
+
+.create-equipment-page .equipment-empty-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--caritas-blue);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.create-equipment-page .equipment-empty-state h3 {
+    margin: 0 0 7px;
+    color: var(--caritas-blue);
+    font-size: 15px;
+}
+
+.create-equipment-page .equipment-empty-state p {
+    max-width: 390px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   AVISO INFORMATIVO
+========================================================= */
+
+.create-equipment-page .form-info {
+    margin: 22px 30px;
+    padding: 14px 18px;
+    border: 1px solid #E1E6EC;
+    border-left: 4px solid var(--caritas-brown);
+    border-radius: 8px;
+    background: #F4F6F9;
+}
+
+.create-equipment-page .form-info strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--caritas-blue);
+    font-size: 13px;
+}
+
+.create-equipment-page .form-info p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   BOTONES
+   Se reutilizan button-primary y button-secondary
+   de los estilos generales de la intranet.
+========================================================= */
+
+.create-equipment-page .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 30px;
+    border-top: 1px solid var(--border);
+    background: #FAFBFC;
+}
+
+.create-equipment-page .form-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================================================
+   ESTADO DE PROCESAMIENTO
+========================================================= */
+
+.create-equipment-page.processing .form-card {
+    cursor: progress;
+}
+
+.create-equipment-page.processing .form-actions button {
+    pointer-events: none;
+}
+
+@keyframes equipment-appear {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+    .create-equipment-page .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .create-equipment-page .form-grid .full-width {
+        grid-column: auto;
+    }
+
+    .create-equipment-page .form-section,
+    .create-equipment-page .dynamic-section {
+        padding: 22px 18px;
+    }
+
+    .create-equipment-page .form-actions {
+        flex-direction: column-reverse;
+        padding: 17px 18px;
+    }
+
+    .create-equipment-page .form-actions button {
+        width: 100%;
+    }
+
+    .create-equipment-page .form-info {
+        margin: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .create-equipment-page *,
+    .create-equipment-page *::before,
+    .create-equipment-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

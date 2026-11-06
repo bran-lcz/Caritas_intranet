@@ -1,0 +1,287 @@
+/* ============================================================
+   CÁRITAS 2.0 — INGRESAR / CREAR CURSO
+============================================================ */
+
+.courses-create-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-bottom: 28px;
+    color: var(--text);
+}
+
+/* ============================================================
+   ENCABEZADO Y MIGAS DE NAVEGACIÓN
+============================================================ */
+
+.courses-create-page .page-header {
+    margin-bottom: 24px;
+}
+
+.courses-create-page .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.courses-create-page .breadcrumb a {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.courses-create-page .breadcrumb a:hover {
+    color: var(--caritas-blue);
+}
+
+.courses-create-page .breadcrumb-separator {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.courses-create-page .breadcrumb-current {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.courses-create-page .page-header h1 {
+    margin: 0 0 6px;
+    color: var(--caritas-blue);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.courses-create-page .page-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   TARJETA PRINCIPAL
+============================================================ */
+
+.courses-create-page .form-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   SECCIONES DEL FORMULARIO
+============================================================ */
+
+.courses-create-page .form-section {
+    padding: 26px 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.courses-create-page .form-section:last-of-type {
+    border-bottom: none;
+}
+
+.courses-create-page .form-section-header {
+    margin-bottom: 20px;
+}
+
+.courses-create-page .form-section-header h2 {
+    margin: 0 0 5px;
+    color: var(--caritas-blue);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.courses-create-page .form-section-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   CAMPOS Y GRILLA
+============================================================ */
+
+.courses-create-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.courses-create-page .input-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.courses-create-page .input-group > label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.courses-create-page .input-group input,
+.courses-create-page .input-group select,
+.courses-create-page .input-group textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.courses-create-page .input-group textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.courses-create-page .input-group input::placeholder,
+.courses-create-page .input-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.courses-create-page .input-group input:focus,
+.courses-create-page .input-group select:focus,
+.courses-create-page .input-group textarea:focus {
+    border-color: var(--caritas-blue);
+    box-shadow: 0 0 0 3px rgba(52, 61, 104, 0.12);
+}
+
+.courses-create-page .input-group input:disabled,
+.courses-create-page .input-group select:disabled,
+.courses-create-page .input-group textarea:disabled {
+    background: #F1F3F6;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Input específico para archivos (portada de curso) */
+.courses-create-page .input-group input[type="file"] {
+    padding: 9px 13px;
+    line-height: normal;
+    cursor: pointer;
+}
+
+/* ============================================================
+   BOTONES DE ACCIÓN
+============================================================ */
+
+.courses-create-page .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 30px;
+    border-top: 1px solid var(--border);
+    background: #FAFBFC;
+}
+
+.courses-create-page .button-secondary,
+.courses-create-page .button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.courses-create-page .button-secondary {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.courses-create-page .button-secondary:hover {
+    background: #F1F3F6;
+    border-color: #D1D6DC;
+}
+
+.courses-create-page .button-primary {
+    border: 1px solid var(--caritas-blue);
+    background: var(--caritas-blue);
+    color: #FFFFFF;
+}
+
+.courses-create-page .button-primary:hover {
+    background: #1D2442;
+}
+
+.courses-create-page .button-secondary:active,
+.courses-create-page .button-primary:active {
+    transform: translateY(1px);
+}
+
+.courses-create-page .form-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Estado de carga general del formulario */
+.courses-create-page.processing .form-card {
+    cursor: progress;
+}
+
+.courses-create-page.processing .form-actions button {
+    pointer-events: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 768px) {
+    .courses-create-page .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .courses-create-page .form-section {
+        padding: 22px 18px;
+    }
+
+    .courses-create-page .form-actions {
+        flex-direction: column-reverse;
+        padding: 17px 18px;
+    }
+
+    .courses-create-page .form-actions button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .courses-create-page *,
+    .courses-create-page *::before,
+    .courses-create-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

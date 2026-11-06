@@ -1,0 +1,242 @@
+/* ============================================================
+   CÁRITAS 2.0 — GESTIÓN DE ALMACÉN (INGRESAR PRODUCTO)
+============================================================ */
+
+.inventory-create-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-bottom: 28px;
+    color: var(--text);
+}
+
+/* ============================================================
+   ENCABEZADO Y MIGAS DE NAVEGACIÓN
+============================================================ */
+
+.inventory-create-page .beneficiaries-header {
+    margin-bottom: 24px;
+}
+
+.inventory-create-page .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.inventory-create-page .breadcrumb a {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.inventory-create-page .breadcrumb a:hover {
+    color: var(--caritas-blue);
+}
+
+.inventory-create-page .beneficiaries-heading h2 {
+    margin: 0 0 6px;
+    color: var(--caritas-blue);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.inventory-create-page .beneficiaries-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   TARJETA PRINCIPAL
+============================================================ */
+
+.inventory-create-page .beneficiary-form-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   SECCIONES DEL FORMULARIO
+============================================================ */
+
+.inventory-create-page .form-section {
+    padding: 26px 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.inventory-create-page .form-section:last-of-type {
+    border-bottom: none;
+}
+
+.inventory-create-page .form-section-header {
+    margin-bottom: 20px;
+}
+
+.inventory-create-page .form-section-header h3 {
+    margin: 0 0 5px;
+    color: var(--caritas-blue);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.inventory-create-page .form-section-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   CAMPOS Y GRILLA
+============================================================ */
+
+.inventory-create-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.inventory-create-page .form-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.inventory-create-page .form-group-full {
+    grid-column: 1 / -1;
+}
+
+.inventory-create-page .form-group > label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.inventory-create-page .form-group input,
+.inventory-create-page .form-group select,
+.inventory-create-page .form-group textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.inventory-create-page .form-group textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.inventory-create-page .form-group input::placeholder,
+.inventory-create-page .form-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.inventory-create-page .form-group input:focus,
+.inventory-create-page .form-group select:focus,
+.inventory-create-page .form-group textarea:focus {
+    border-color: var(--caritas-blue);
+    box-shadow: 0 0 0 3px rgba(52, 61, 104, 0.12);
+}
+
+.inventory-create-page .form-group input:disabled,
+.inventory-create-page .form-group select:disabled,
+.inventory-create-page .form-group textarea:disabled {
+    background: #F1F3F6;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.inventory-create-page .form-group small {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* ============================================================
+   BOTONES DE ACCIÓN
+============================================================ */
+
+.inventory-create-page .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 30px;
+    border-top: 1px solid var(--border);
+    background: #FAFBFC;
+}
+
+.inventory-create-page .form-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.inventory-create-page.processing .beneficiary-form-card {
+    cursor: progress;
+}
+
+.inventory-create-page.processing .form-actions button {
+    pointer-events: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 768px) {
+    .inventory-create-page .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .inventory-create-page .form-group-full {
+        grid-column: auto;
+    }
+
+    .inventory-create-page .form-section {
+        padding: 22px 18px;
+    }
+
+    .inventory-create-page .form-actions {
+        flex-direction: column-reverse;
+        padding: 17px 18px;
+    }
+
+    .inventory-create-page .form-actions button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inventory-create-page *,
+    .inventory-create-page *::before,
+    .inventory-create-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

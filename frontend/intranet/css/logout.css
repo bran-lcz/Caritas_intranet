@@ -1,0 +1,231 @@
+/* =========================================
+   COLORES CÁRITAS
+========================================= */
+
+:root {
+    --caritas-blue: #262E53;
+    --caritas-blue-dark: #1d2442;
+    --caritas-blue-light: #343d68;
+    --caritas-brown: #7E5F40;
+    --white: #ffffff;
+    --text-light: #f5f5f5;
+    --text-muted: #d4d6df;
+}
+
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--caritas-blue-dark),
+            var(--caritas-blue)
+        );
+
+    color: var(--white);
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   CONTENEDOR
+========================================= */
+
+.logout-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+/* =========================================
+   TARJETA
+========================================= */
+
+.logout-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.97);
+    color: var(--caritas-blue);
+    border-radius: 14px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.30);
+    animation: appear 0.5s ease;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logout-logo {
+    margin-bottom: 25px;
+}
+
+.logout-logo img {
+    width: 180px;
+    max-width: 70%;
+    height: auto;
+}
+
+
+/* =========================================
+   CHECK
+========================================= */
+
+.check-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: var(--caritas-blue);
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    animation: checkAppear 0.5s ease;
+}
+
+
+/* =========================================
+   TEXTO
+========================================= */
+
+.logout-content h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.logout-content p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+
+/* =========================================
+   MENSAJE REDIRECCIÓN
+========================================= */
+
+.redirect {
+    padding-top: 20px;
+    border-top: 1px solid #e2e2e2;
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   PUNTOS DE CARGA
+========================================= */
+
+.loading-dots {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.loading-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--caritas-brown);
+    animation: loading 1.2s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation-delay: 0.30s;
+}
+
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(15px)
+            scale(0.98);
+    }
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+@keyframes checkAppear {
+    from {
+        opacity: 0;
+
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+
+@keyframes loading {
+    0%,
+    80%,
+    100% {
+        opacity: 0.35;
+
+        transform: translateY(0);
+    }
+    40% {
+        opacity: 1;
+
+        transform: translateY(-4px);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 500px) {
+    .logout-card {
+        padding: 35px 25px;
+    }
+    .logout-logo img {
+        width: 150px;
+    }
+    .logout-content h1 {
+        font-size: 23px;
+    }
+}

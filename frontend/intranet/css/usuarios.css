@@ -1,0 +1,895 @@
+/* =========================================================
+   USUARIOS
+========================================================= */
+
+.users-page {
+    width: 100%;
+}
+
+
+/* =========================================================
+   ENCABEZADO DE USUARIOS
+========================================================= */
+
+.users-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.users-heading {
+    min-width: 0;
+}
+
+.users-heading h2 {
+    margin-bottom: 5px;
+    color: var(--caritas-blue);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.users-heading p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   SELECTOR DE UBICACIÓN
+========================================================= */
+
+.users-location-card {
+    margin-bottom: 18px;
+    padding: 20px 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.users-location-header {
+    margin-bottom: 17px;
+}
+
+.users-location-header h3 {
+    margin-bottom: 4px;
+    color: var(--caritas-blue);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.users-location-header p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   GRUPO DE BOTONES RADIO
+========================================================= */
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn-group input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn-group label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 42px;
+    padding: 9px 15px;
+
+    color: var(--caritas-blue);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.btn-group label:hover {
+    background: #F7F8FB;
+    border-color: #B8BFCC;
+    transform: translateY(-1px);
+}
+
+.btn-group input[type="radio"]:checked + label {
+    color: var(--white);
+    background: var(--caritas-blue);
+    border-color: var(--caritas-blue);
+    box-shadow: 0 3px 9px rgba(38, 46, 83, 0.16);
+}
+
+.btn-group input[type="radio"]:focus-visible + label {
+    outline: 3px solid rgba(38, 46, 83, 0.18);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.users-page .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.users-page .breadcrumb-current {
+    color: var(--caritas-blue);
+    font-weight: 600;
+}
+
+/* =========================================================
+   BUSCADOR
+========================================================= */
+
+.users-search {
+    margin-bottom: 18px;
+}
+
+.users-search input {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 14px;
+    outline: none;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.users-search input:hover {
+    border-color: #B8BFCC;
+}
+
+.users-search input:focus {
+    border-color: var(--caritas-blue);
+    box-shadow:
+        0 0 0 3px rgba(38, 46, 83, 0.11);
+}
+
+
+/* =========================================================
+   TABLA
+========================================================= */
+
+.users-card {
+    overflow: hidden;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.users-card table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.users-card th {
+    padding: 14px 16px;
+
+    color: var(--caritas-blue);
+    background: #F8F9FB;
+    border-bottom: 1px solid var(--border);
+
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.users-card td {
+    padding: 14px 16px;
+
+    color: var(--text);
+    border-bottom: 1px solid #EDF0F3;
+
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.users-card tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.users-card tbody tr {
+    transition:
+        background var(--transition);
+}
+
+.users-card tbody tr:hover {
+    background: #FAFBFD;
+}
+
+
+/* =========================================================
+   NÚMERO
+========================================================= */
+
+.user-number {
+    width: 55px;
+
+    color: var(--text-muted) !important;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* =========================================================
+   PERFIL DEL USUARIO
+========================================================= */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-width: 190px;
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    color: var(--caritas-blue);
+    background: #E9ECF5;
+    border: 1px solid #DDE2F0;
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.user-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.user-name strong {
+    color: var(--caritas-blue);
+    font-size: 13px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.user-name span {
+    color: var(--text-muted);
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   ROL
+========================================================= */
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 28px;
+    padding: 5px 9px;
+
+    color: var(--caritas-blue);
+    background: #EEF0F7;
+    border: 1px solid #DDE2F0;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   ESTADO
+========================================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 28px;
+    padding: 5px 9px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-active {
+    color: var(--success);
+    background: #E8F5EE;
+    border: 1px solid #C8E8D5;
+}
+
+.status-inactive {
+    color: var(--danger);
+    background: #FDECEC;
+    border: 1px solid #F6C9CD;
+}
+
+.status-retired {
+    color: #806500;
+    background: #FFF3CD;
+    border: 1px solid #F7E5A2;
+}
+
+
+/* =========================================================
+   ACCIONES DE USUARIOS
+========================================================= */
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BOTONES DE ACCIÓN
+========================================================= */
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 7px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+
+/* =========================================================
+   EDITAR
+========================================================= */
+
+.btn-edit {
+    background: #f0f3f8;
+    border-color: #d7dce5;
+    color: #262E53;
+}
+
+.btn-edit:hover {
+    background: #e4e8f0;
+    border-color: #c8ced9;
+}
+
+
+/* =========================================================
+   ELIMINAR
+========================================================= */
+
+.btn-delete {
+    background: #fff;
+    border-color: #d8baba;
+    color: #a33a3a;
+}
+
+.btn-delete:hover {
+    background: #f9eeee;
+    border-color: #c99595;
+}
+
+
+/* =========================================================
+   BOTÓN DESHABILITADO
+========================================================= */
+
+.btn-disabled,
+.btn-disabled:hover {
+    background: #f1f2f4;
+    border-color: #dedfe3;
+    color: #92959b;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+#delete-modal.processing .delete-modal-content {
+    pointer-events: none;
+}
+
+#delete-modal.processing {
+    cursor: wait;
+}
+
+#delete-modal.processing button:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+/* =========================================================
+   SOLO LECTURA
+========================================================= */
+
+.action-no-permission {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 34px;
+    padding: 7px 10px;
+
+    border-radius: 7px;
+
+    background: #f4f5f7;
+
+    color: #777c84;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   MENSAJES DE TABLA
+========================================================= */
+
+.users-empty-cell {
+    height: 180px;
+}
+
+.users-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-height: 140px;
+    padding: 25px;
+
+    text-align: center;
+}
+
+.users-message strong {
+    color: var(--caritas-blue);
+    font-size: 14px;
+}
+
+.users-message span {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.users-message-error strong {
+    color: var(--danger);
+}
+
+/* =========================================================
+   COLUMNA RUT / DNI
+========================================================= */
+
+.user-rut {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--caritas-blue);
+    min-width: 130px;
+}
+
+
+/* =========================================================
+   PAGINACIÓN
+========================================================= */
+
+.pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 18px;
+}
+
+.pagination-info {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pagination-numbers {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pagination-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+    height: 34px;
+    padding: 6px 9px;
+
+    color: var(--caritas-blue);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition);
+}
+
+.pagination-button:hover:not(:disabled) {
+    background: #F1F3F8;
+    border-color: #B8BFCC;
+}
+
+.pagination-button.active {
+    color: var(--white);
+    background: var(--caritas-blue);
+    border-color: var(--caritas-blue);
+}
+
+.pagination-button:disabled {
+    color: #A5AAB3;
+    background: #F4F5F7;
+    cursor: not-allowed;
+}
+
+.pagination-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 30px;
+    height: 34px;
+
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   MODAL ELIMINAR
+========================================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(29, 36, 66, 0.45);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 430px;
+    padding: 28px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+
+    text-align: center;
+
+    transform: translateY(12px);
+    transition: transform 0.2s ease;
+}
+
+.modal-overlay.show .delete-modal {
+    transform: translateY(0);
+}
+
+.delete-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 15px;
+
+    color: var(--danger);
+    background: #FDECEC;
+    border: 1px solid #F6C9CD;
+    border-radius: 50%;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.delete-modal h3 {
+    margin-bottom: 8px;
+
+    color: var(--caritas-blue);
+    font-size: 18px;
+}
+
+.delete-modal p {
+    margin-bottom: 6px;
+
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.delete-warning {
+    display: block;
+
+    margin-bottom: 22px;
+
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.modal-cancel,
+.modal-delete {
+    min-height: 40px;
+    padding: 9px 16px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.modal-cancel {
+    color: var(--caritas-blue);
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+
+.modal-cancel:hover {
+    background: #F5F6F9;
+}
+
+.modal-delete {
+    color: var(--white);
+    background: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.modal-delete:hover {
+    background: #BB2D3B;
+    border-color: #BB2D3B;
+}
+
+.modal-cancel:disabled,
+.modal-delete:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   TEXTO OCULTO VISUALMENTE
+========================================================= */
+
+.visually-hidden {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* =========================================================
+   USUARIOS - TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .users-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .users-header .button-primary {
+        width: auto;
+    }
+
+    .users-location-card {
+        padding: 18px;
+    }
+
+    .pagination-container {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+/* =========================================================
+   USUARIOS - MÓVIL
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .users-header {
+        gap: 14px;
+        margin-bottom: 17px;
+    }
+
+    .users-heading h2 {
+        font-size: 19px;
+    }
+
+    .users-heading p {
+        font-size: 13px;
+    }
+
+    .users-header .button-primary {
+        width: 100%;
+    }
+
+    .users-location-card {
+        padding: 16px;
+    }
+
+    .btn-group {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .btn-group label {
+        width: 100%;
+    }
+
+    .users-search input {
+        min-height: 44px;
+    }
+
+    .users-card table {
+        min-width: 760px;
+    }
+
+    .pagination {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pagination-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .delete-modal {
+        padding: 23px 18px;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-cancel,
+    .modal-delete {
+        width: 100%;
+    }
+
+}

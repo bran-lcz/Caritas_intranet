@@ -1,0 +1,924 @@
+/* =========================================================
+   INVENTARIO Y BODEGA — GESTIÓN DE ALMACÉN
+========================================================= */
+
+.inventory-page {
+    width: 100%;
+    min-width: 0;
+    color: var(--text);
+}
+
+/* =========================================================
+   ENCABEZADO
+========================================================= */
+
+.inventory-page .social-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.inventory-page .social-heading {
+    min-width: 0;
+}
+
+.inventory-page .social-heading h1 {
+    margin-bottom: 5px;
+    color: var(--caritas-blue);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.inventory-page .social-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.inventory-page .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--caritas-blue);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.inventory-page .btn-create {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+
+    color: var(--white);
+    background: var(--caritas-blue);
+    border: 1px solid var(--caritas-blue);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+
+    box-shadow: var(--shadow-sm);
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.inventory-page .btn-create span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.inventory-page .btn-create:hover {
+    background: var(--caritas-dark, #1D2442);
+    border-color: var(--caritas-dark, #1D2442);
+    transform: translateY(-1px);
+}
+
+.inventory-page button:focus-visible,
+.inventory-page input:focus-visible {
+    outline: 3px solid rgba(38, 46, 83, 0.18);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   SELECTOR DE SEDES — HOST MASTER (FILTRO DESPLEGABLE)
+========================================================= */
+
+.inventory-page .social-location-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+}
+
+.inventory-page .social-location-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.inventory-page .social-location-heading > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.inventory-page .social-location-heading h2 {
+    margin: 0;
+    color: var(--caritas-blue);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.inventory-page .social-location-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Botón Filtros */
+
+.inventory-page .filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 10px 15px;
+
+    background: var(--white);
+    color: var(--caritas-blue);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.inventory-page .filter-button:hover,
+.inventory-page .filter-button[aria-expanded="true"] {
+    background: var(--caritas-blue);
+    color: var(--white);
+    border-color: var(--caritas-blue);
+}
+
+.inventory-page .filter-button:focus-visible {
+    outline: 3px solid rgba(52, 61, 104, 0.25);
+    outline-offset: 3px;
+}
+
+.inventory-page .filter-icon {
+    font-size: 15px;
+}
+
+.inventory-page .filter-arrow {
+    font-size: 10px;
+    transition: transform var(--transition);
+}
+
+.inventory-page .filter-button[aria-expanded="true"] .filter-arrow {
+    transform: rotate(180deg);
+}
+
+/* Opciones de sede (Radio buttons) */
+
+.inventory-page .social-location-selector {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.inventory-page .social-location-selector input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.inventory-page .social-location-selector label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 42px;
+    padding: 9px 15px;
+
+    color: var(--caritas-blue);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.inventory-page .social-location-selector label:hover {
+    background: #F7F8FB;
+    border-color: #B8BFCC;
+    transform: translateY(-1px);
+}
+
+.inventory-page .social-location-selector input[type="radio"]:checked + label {
+    color: var(--white);
+    background: var(--caritas-blue);
+    border-color: var(--caritas-blue);
+    box-shadow: 0 3px 9px rgba(38, 46, 83, 0.16);
+}
+
+.inventory-page .social-location-selector input[type="radio"]:focus-visible + label {
+    outline: 3px solid rgba(38, 46, 83, 0.18);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   BÚSQUEDA / TOOLBAR Y FILTROS
+========================================================= */
+
+.inventory-page .inventory-toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.inventory-page .inventory-search {
+    flex: 1;
+    min-width: 0;
+}
+
+.inventory-page .social-toolbar label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--caritas-blue);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.inventory-page .social-toolbar input {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 14px;
+
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 13px;
+    outline: none;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.inventory-page .social-toolbar input:hover {
+    border-color: #B8BFCC;
+}
+
+.inventory-page .social-toolbar input:focus {
+    border-color: var(--caritas-blue);
+    box-shadow: 0 0 0 3px rgba(38, 46, 83, 0.11);
+}
+
+/* Panel desplegable de filtros avanzado */
+.inventory-page .filter-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+    animation: filter-appear 0.2s ease;
+}
+
+.inventory-page .filter-panel[hidden] {
+    display: none;
+}
+
+@keyframes filter-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   TABLA DE INVENTARIO
+========================================================= */
+
+.inventory-page .beneficiaries-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.inventory-page .beneficiaries-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.inventory-page .beneficiaries-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+}
+
+.inventory-page .beneficiaries-table th {
+    padding: 14px 16px;
+    color: var(--caritas-blue);
+    background: #F8F9FB;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.inventory-page .beneficiaries-table td {
+    padding: 14px 16px;
+    color: var(--text);
+    border-bottom: 1px solid #EDF0F3;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.inventory-page .beneficiaries-table tbody tr {
+    transition: background var(--transition);
+}
+
+.inventory-page .beneficiaries-table tbody tr:hover {
+    background: #FAFBFD;
+}
+
+.inventory-page .beneficiaries-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* =========================================================
+   ESTILOS ESPECÍFICOS DE INVENTARIO (STOCK Y SEMáFORO)
+========================================================= */
+
+.inventory-stock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    padding: 4px 8px;
+    background: #EEF0F7;
+    color: var(--caritas-blue);
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.social-house-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 5px 9px;
+    color: var(--caritas-blue);
+    background: #EEF0F7;
+    border: 1px solid #DDE2F0;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Sistema de Semáforo por Vencimiento */
+.inventory-semaforo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.inventory-semaforo-vigente {
+    color: #198754;
+    background: #E8F5EE;
+    border: 1px solid #C8E8D5;
+}
+
+.inventory-semaforo-por-vencer {
+    color: #B25E00;
+    background: #FFF5E8;
+    border: 1px solid #E8D0AE;
+}
+
+.inventory-semaforo-vencido {
+    color: var(--danger, #DC3545);
+    background: #FDECEC;
+    border: 1px solid #F6C9CD;
+}
+
+.inventory-semaforo-sin-fecha {
+    color: var(--text-muted);
+    background: #F4F5F7;
+    border: 1px solid var(--border);
+}
+
+/* =========================================================
+   MENSAJE VACÍO O CARGANDO
+========================================================= */
+
+.inventory-page .social-empty {
+    height: 150px;
+    padding: 25px !important;
+    color: var(--text-muted) !important;
+    text-align: center;
+}
+
+/* =========================================================
+   PAGINACIÓN
+========================================================= */
+
+.inventory-page .pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.inventory-page .pagination-info {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.inventory-page .pagination {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.inventory-page .pagination-numbers {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.inventory-page .pagination-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+    height: 34px;
+    padding: 6px 9px;
+
+    color: var(--caritas-blue);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition);
+}
+
+.inventory-page .pagination-button:hover:not(:disabled) {
+    background: #F1F3F8;
+    border-color: #B8BFCC;
+}
+
+.inventory-page .pagination-button.active {
+    color: var(--white);
+    background: var(--caritas-blue);
+    border-color: var(--caritas-blue);
+}
+
+.inventory-page .pagination-button:disabled {
+    color: #A5AAB3;
+    background: #F4F5F7;
+    cursor: not-allowed;
+}
+
+.inventory-page .pagination-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 34px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ============================================================
+   ACCIONES DE LA TABLA
+============================================================ */
+
+.inventory-page .social-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.inventory-page .social-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--caritas-blue);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.inventory-page .social-action-view:hover {
+    background: #EAF0FF;
+    border-color: #BCCBFA;
+}
+
+.inventory-page .social-action-edit:hover {
+    background: #FFF5E8;
+    border-color: #E8D0AE;
+    color: #7E5F40;
+}
+
+.inventory-page .social-action-delete {
+    color: var(--danger, #DC3545);
+}
+
+.inventory-page .social-action-delete:hover {
+    background: #FDECEC;
+    border-color: #F6C9CD;
+}
+
+.inventory-page .social-action:focus-visible {
+    outline: 3px solid rgba(52, 61, 104, 0.25);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   MODALES GENERALES Y DE ELIMINACIÓN
+============================================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(29, 36, 66, 0.48);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.modal-beneficiary {
+    width: 100%;
+    max-width: 760px;
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    transform: translateY(12px);
+    transition: transform 0.2s ease;
+}
+
+.modal-overlay.show .modal-beneficiary {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+    margin: 0 0 6px;
+    color: var(--caritas-blue);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.modal-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.modal-close {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.modal-close:hover {
+    background: #F5F6F9;
+    color: var(--caritas-blue);
+}
+
+.modal-body {
+    padding: 22px 24px;
+    overflow-y: auto;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 13px 14px;
+    background: #F8F9FB;
+    border: 1px solid #EDF0F3;
+    border-radius: 9px;
+}
+
+.detail-label {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.detail-value {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: #FCFCFD;
+}
+
+.modal-button {
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.modal-button-close {
+    color: var(--white);
+    background: var(--caritas-blue);
+    border: 1px solid var(--caritas-blue);
+}
+
+.modal-button-close:hover {
+    background: #1D2442;
+}
+
+/* ============================================================
+   Modal de Eliminación Específico 
+============================================================ */
+.delete-modal {
+    width: 100%;
+    max-width: 430px;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    transform: translateY(12px);
+    transition: transform 0.2s ease;
+}
+
+.modal-overlay.show .delete-modal {
+    transform: translateY(0);
+}
+
+.delete-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 15px;
+    color: var(--danger, #DC3545);
+    background: #FDECEC;
+    border: 1px solid #F6C9CD;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.delete-modal h3 {
+    margin-bottom: 8px;
+    color: var(--caritas-blue);
+    font-size: 18px;
+}
+
+.delete-modal p {
+    margin-bottom: 6px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.delete-warning {
+    display: block;
+    margin-bottom: 22px;
+    color: var(--danger, #DC3545);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.modal-cancel,
+.modal-delete {
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.modal-cancel {
+    color: var(--caritas-blue);
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+
+.modal-cancel:hover {
+    background: #F5F6F9;
+}
+
+.modal-delete {
+    color: var(--white);
+    background: var(--danger, #DC3545);
+    border: 1px solid var(--danger, #DC3545);
+}
+
+.modal-delete:hover {
+    background: #BB2D3B;
+    border-color: #BB2D3B;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 900px) {
+    .inventory-page .social-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .inventory-page .social-location-card {
+        padding: 18px;
+    }
+
+    .inventory-page .pagination-container {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .inventory-page .social-header {
+        gap: 14px;
+        margin-bottom: 17px;
+    }
+
+    .inventory-page .social-heading h1 {
+        font-size: 19px;
+    }
+
+    .inventory-page .social-heading p {
+        font-size: 13px;
+    }
+
+    .inventory-page .btn-create {
+        width: 100%;
+    }
+
+    .inventory-page .social-location-card,
+    .inventory-page .beneficiaries-card {
+        padding: 16px;
+    }
+
+    .inventory-page .social-location-selector {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-page .social-location-selector label {
+        width: 100%;
+        justify-content: flex-start;
+        box-sizing: border-box;
+    }
+
+    .inventory-page .social-toolbar input {
+        min-height: 44px;
+    }
+
+    .inventory-page .beneficiaries-table {
+        min-width: 800px;
+    }
+
+    .inventory-page .pagination {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .inventory-page .pagination-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}

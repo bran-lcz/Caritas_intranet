@@ -1,0 +1,517 @@
+/* ============================================================
+   CÁRITAS 2.0 — INGRESAR BENEFICIARIO
+============================================================ */
+
+.beneficiary-create-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-bottom: 28px;
+    color: var(--text);
+}
+
+/* ============================================================
+   ENCABEZADO Y MIGAS DE NAVEGACIÓN
+============================================================ */
+
+.beneficiary-create-page .beneficiaries-header {
+    margin-bottom: 24px;
+}
+
+.beneficiary-create-page .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.beneficiary-create-page .breadcrumb a {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.beneficiary-create-page .breadcrumb a:hover {
+    color: var(--caritas-blue);
+}
+
+.beneficiary-create-page .beneficiaries-heading h2 {
+    margin: 0 0 6px;
+    color: var(--caritas-blue);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.beneficiary-create-page .beneficiaries-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   TARJETA PRINCIPAL
+============================================================ */
+
+.beneficiary-create-page .beneficiary-form-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   SECCIONES
+============================================================ */
+
+.beneficiary-create-page .form-section {
+    padding: 26px 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.beneficiary-create-page .form-section:last-of-type {
+    border-bottom: none;
+}
+
+.beneficiary-create-page .form-section-header {
+    margin-bottom: 20px;
+}
+
+.beneficiary-create-page .form-section-header h3 {
+    margin: 0 0 5px;
+    color: var(--caritas-blue);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.beneficiary-create-page .form-section-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   CAMPOS DEL FORMULARIO
+============================================================ */
+
+.beneficiary-create-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.beneficiary-create-page .form-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.beneficiary-create-page .form-group-full {
+    grid-column: 1 / -1;
+}
+
+.beneficiary-create-page .form-group > label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.beneficiary-create-page .form-group input,
+.beneficiary-create-page .form-group select,
+.beneficiary-create-page .form-group textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.beneficiary-create-page .form-group textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.beneficiary-create-page .form-group input::placeholder,
+.beneficiary-create-page .form-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.beneficiary-create-page .form-group input:focus,
+.beneficiary-create-page .form-group select:focus,
+.beneficiary-create-page .form-group textarea:focus {
+    border-color: var(--caritas-blue);
+    box-shadow: 0 0 0 3px rgba(52, 61, 104, 0.12);
+}
+
+.beneficiary-create-page .form-group input:disabled,
+.beneficiary-create-page .form-group select:disabled,
+.beneficiary-create-page .form-group textarea:disabled {
+    background: #F1F3F6;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* ============================================================
+   AVISO INFORMATIVO DEL HISTORIAL
+============================================================ */
+
+.beneficiary-create-page .history-info {
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    border: 1px solid #E1E6EC;
+    border-left: 4px solid var(--caritas-brown);
+    border-radius: 8px;
+    background: #F4F6F9;
+}
+
+.beneficiary-create-page .history-info strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--caritas-blue);
+    font-size: 13px;
+}
+
+.beneficiary-create-page .history-info p {
+    margin: 0;
+    color: #5E6572;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   BARRA DE HERRAMIENTAS DEL HISTORIAL
+============================================================ */
+
+.beneficiary-create-page .history-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.beneficiary-create-page .history-toolbar strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.beneficiary-create-page .history-toolbar p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.beneficiary-create-page .history-add-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 1px solid var(--caritas-blue);
+    border-radius: 8px;
+    background: var(--caritas-blue);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.beneficiary-create-page .history-add-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.beneficiary-create-page .history-add-button:hover {
+    background: #1D2442;
+}
+
+.beneficiary-create-page .history-add-button:active {
+    transform: translateY(1px);
+}
+
+/* ============================================================
+   TABLA DESPLAZABLE E HISTORIAL DE ATENCIÓN
+============================================================ */
+
+.beneficiary-create-page .history-table-container {
+    width: 100%;
+    max-width: 100%;
+    max-height: 380px; /* <--- Altura máxima para activar la barra vertical si hay muchas filas */
+    overflow-y: auto;  /* <--- Scroll vertical automático */
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+}
+
+.beneficiary-create-page .history-table-container:focus-visible {
+    outline: 2px solid var(--caritas-blue);
+    outline-offset: 3px;
+}
+
+.beneficiary-create-page .history-table {
+    width: 100%;
+    min-width: 720px; /* <--- Ajustado ligeramente para dar espacio a la dirección y parroquia */
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.beneficiary-create-page .history-table th {
+    padding: 13px 14px;
+    background: #F4F6F9;
+    color: var(--caritas-blue);
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+    position: sticky; /* <--- Cabecera fija al hacer scroll vertical */
+    top: 0;
+    z-index: 2;
+}
+
+.beneficiary-create-page .history-remove-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #E5B8B8;
+    border-radius: 8px;
+    background: #FFF5F5;
+    color: #A63434;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.beneficiary-create-page .history-remove-button:hover:not(:disabled) {
+    border-color: #D18A8A;
+    background: #FDE8E8;
+}
+
+.beneficiary-create-page .history-remove-button:disabled {
+    border-color: var(--border);
+    background: #F1F3F6;
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ============================================================
+   CLASES DE UTILIDAD Y SOPORTE (FALTANTES)
+============================================================ */
+
+/* 1. Ocultar elementos visualmente manteniendo accesibilidad para lectores de pantalla */
+.beneficiary-create-page .visually-hidden,
+.beneficiary-create-page .history-table-container .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 2. Pie de nota debajo de la tabla del historial */
+.beneficiary-create-page .history-footnote {
+    margin: 12px 0 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 3. Grupo del checkbox para alternar Sede / Parroquia */
+.beneficiary-create-page .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin: 6px 0 2px;
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.beneficiary-create-page .checkbox-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--caritas-blue);
+    cursor: pointer;
+}
+
+/* Redistribución de anchos de columna para 4 columnas (Lugar, Dirección, Observaciones, Acción) */
+.beneficiary-create-page .history-table th:nth-child(1) {
+    width: 27%;
+}
+
+.beneficiary-create-page .history-table th:nth-child(2) {
+    width: 25%;
+}
+
+.beneficiary-create-page .history-table th:nth-child(3) {
+    width: 35%;
+}
+
+.beneficiary-create-page .history-table th:nth-child(4) {
+    width: 13%;
+    text-align: center;
+}
+
+.beneficiary-create-page .history-table td {
+    padding: 12px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+.beneficiary-create-page .history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.beneficiary-create-page .history-table select,
+.beneficiary-create-page .history-table input[type="text"],
+.beneficiary-create-page .history-table textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.beneficiary-create-page .history-table input[type="text"] {
+    margin-bottom: 6px; /* Espacio si el input de parroquia y select conviven brevemente */
+}
+
+.beneficiary-create-page .history-table textarea {
+    min-height: 66px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.beneficiary-create-page .history-table select:focus,
+.beneficiary-create-page .history-table input[type="text"]:focus,
+.beneficiary-create-page .history-table textarea:focus {
+    border-color: var(--caritas-blue);
+    box-shadow: 0 0 0 3px rgba(52, 61, 104, 0.12);
+}
+
+/* ============================================================
+   BOTONES DEL FORMULARIO
+============================================================ */
+
+.beneficiary-create-page .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 30px;
+    border-top: 1px solid var(--border);
+    background: #FAFBFC;
+}
+
+.beneficiary-create-page .form-actions button:disabled,
+.beneficiary-create-page .history-add-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.beneficiary-create-page.processing .beneficiary-form-card {
+    cursor: progress;
+}
+
+.beneficiary-create-page.processing .form-actions button {
+    pointer-events: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 768px) {
+    .beneficiary-create-page .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .beneficiary-create-page .form-group-full {
+        grid-column: auto;
+    }
+
+    .beneficiary-create-page .form-section {
+        padding: 22px 18px;
+    }
+
+    .beneficiary-create-page .history-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .beneficiary-create-page .history-add-button {
+        width: 100%;
+    }
+
+    .beneficiary-create-page .form-actions {
+        flex-direction: column-reverse;
+        padding: 17px 18px;
+    }
+
+    .beneficiary-create-page .form-actions button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .beneficiary-create-page *,
+    .beneficiary-create-page *::before,
+    .beneficiary-create-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
