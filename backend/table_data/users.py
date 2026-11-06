@@ -22,7 +22,7 @@ def create_user(rut: str, name: str, lastname: str, username: str, email: str, p
                 house,
                 status
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
             """,
             (rut, name, lastname, username, email, password_hash, role, house, status)
         )
@@ -33,11 +33,6 @@ def create_user(rut: str, name: str, lastname: str, username: str, email: str, p
 
 # ============================================================
 # READ — Consultar usuario por nombre de usuario
-#
-# NOTA:
-# Esta función ya existía. Es una consulta a la base de datos,
-# pero por sí sola NO crea un endpoint HTTP GET.
-# Se utiliza, por ejemplo, durante el inicio de sesión.
 # ============================================================
 def get_user_by_username(username: str):
     connection = get_connection()
@@ -58,10 +53,6 @@ def get_user_by_username(username: str):
 
 # ============================================================
 # READ — Consultar usuario por ID
-#
-# NOTA:
-# Esta función también ya existía. Es la operación de lectura
-# que podrá utilizar un endpoint GET /api/users/{user_id}.
 # ============================================================
 def get_user_by_id(user_id: int):
     connection = get_connection()
@@ -90,10 +81,6 @@ def get_user_by_id(user_id: int):
 
 # ============================================================
 # READ — Consultar todos los usuarios
-#
-# NOTA:
-# Esta función ya existía. Es la consulta que podrá utilizar
-# un endpoint GET /api/users.
 # ============================================================
 def get_all_users():
     connection = get_connection()
@@ -215,11 +202,7 @@ def get_user_password_hash(user_id: int):
         connection.close()
 
 # ============================================================
-# UPDATE — Actualizar usuario (se usará desde un endpoint PUT)
-#
-# Actualiza los datos recibidos. La contraseña es opcional:
-# si se proporciona, se guarda como hash, nunca como texto plano.
-# Devuelve True si encontró y actualizó el usuario.
+# UPDATE — Actualizar usuario
 # ============================================================
 def update_user(user_id: int, rut: str, name: str, lastname: str, username: str, email: str, role: str, house: str | None = None, status: str = "Activo", password: str | None = None):
     connection = get_connection()
@@ -288,9 +271,7 @@ def update_user(user_id: int, rut: str, name: str, lastname: str, username: str,
 
 
 # ============================================================
-# DELETE — Eliminar usuario (se usará desde un endpoint DELETE)
-#
-# Devuelve True si se eliminó un registro, False si no existía.
+# DELETE — Eliminar usuario
 # ============================================================
 def delete_user(user_id: int):
     connection = get_connection()
@@ -298,7 +279,7 @@ def delete_user(user_id: int):
         cursor = connection.execute(
             """
             DELETE FROM users
-            WHERE id = ?
+            WHERE id = %s
             """,
             (user_id,)
         )
@@ -321,13 +302,11 @@ def create_password_reset_record(
     connection = get_connection()
 
     try:
-
-        # Invalidar tokens anteriores del mismo usuario.
         connection.execute(
             """
             UPDATE password_reset_tokens
             SET used = 1
-            WHERE user_id = ?
+            WHERE user_id = %s
             AND used = 0
             """,
             (user_id,)
@@ -341,7 +320,7 @@ def create_password_reset_record(
                 expires_at,
                 created_at
             )
-            VALUES (?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s)
             """,
             (
                 user_id,
@@ -352,7 +331,6 @@ def create_password_reset_record(
         )
 
         connection.commit()
-
         return True
 
     finally:
@@ -376,7 +354,7 @@ def get_password_reset_token(token_hash: str):
                 used,
                 created_at
             FROM password_reset_tokens
-            WHERE token_hash = ?
+            WHERE token_hash = %s
             LIMIT 1
             """,
             (token_hash,)
@@ -399,19 +377,17 @@ def consume_password_reset_token(
     connection = get_connection()
 
     try:
-
         cursor = connection.execute(
             """
             UPDATE password_reset_tokens
             SET used = 1
-            WHERE id = ?
+            WHERE id = %s
             AND used = 0
             """,
             (token_id,)
         )
 
         connection.commit()
-
         return cursor.rowcount > 0
 
     finally:
@@ -424,12 +400,11 @@ def consume_password_reset_token(
 def get_user_by_email(email: str):
     connection = get_connection()
     try:
-
         cursor = connection.execute(
             """
             SELECT *
             FROM users
-            WHERE LOWER(email) = LOWER(?)
+            WHERE LOWER(email) = LOWER(%s)
             LIMIT 1
             """,
             (email,)
@@ -447,8 +422,8 @@ def update_user_password(user_id: int, new_password_hash: str) -> bool:
         cursor = connection.execute(
             """
             UPDATE users
-            SET password_hash = ?
-            WHERE id = ?
+            SET password_hash = %s
+            WHERE id = %s
             """,
             (new_password_hash, user_id)
         )
@@ -470,26 +445,16 @@ def reset_user_password_with_token(
     user_id: int,
     new_password_hash: str
 ) -> bool:
-    """
-    Actualiza la contraseña y consume el token dentro
-    de una única transacción SQLite.
-
-    Evita que el mismo token se utilice simultáneamente
-    en más de una solicitud.
-    """
 
     connection = get_connection()
 
     try:
-        # Bloquea la escritura para evitar solicitudes concurrentes.
-        connection.execute("BEGIN IMMEDIATE")
-
         token = connection.execute(
             """
             SELECT id, user_id, expires_at, used
             FROM password_reset_tokens
-            WHERE id = ?
-            AND user_id = ?
+            WHERE id = %s
+            AND user_id = %s
             LIMIT 1
             """,
             (token_id, user_id)
@@ -499,8 +464,6 @@ def reset_user_password_with_token(
             connection.rollback()
             return False
 
-        # Las fechas se almacenan en UTC con el formato:
-        # YYYY-MM-DD HH:MM:SS
         fecha_actual = datetime.now(timezone.utc).strftime(
             "%Y-%m-%d %H:%M:%S"
         )
@@ -509,12 +472,11 @@ def reset_user_password_with_token(
             connection.rollback()
             return False
 
-        # Actualizar contraseña.
         cursor_user = connection.execute(
             """
             UPDATE users
-            SET password_hash = ?
-            WHERE id = ?
+            SET password_hash = %s
+            WHERE id = %s
             """,
             (new_password_hash, user_id)
         )
@@ -523,13 +485,12 @@ def reset_user_password_with_token(
             connection.rollback()
             return False
 
-        # Consumir el token solamente si aún no se ha utilizado.
         cursor_token = connection.execute(
             """
             UPDATE password_reset_tokens
             SET used = 1
-            WHERE id = ?
-            AND user_id = ?
+            WHERE id = %s
+            AND user_id = %s
             AND used = 0
             """,
             (token_id, user_id)
@@ -544,9 +505,7 @@ def reset_user_password_with_token(
 
     except Exception as e:
         connection.rollback()
-
         print(f"Error al restablecer contraseña: {e}")
-
         return False
 
     finally:
