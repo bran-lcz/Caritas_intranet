@@ -1,6 +1,4 @@
-import sqlite3
 from database.database import get_connection
-
 
 # ============================================================
 # READ — BENEFICIARIOS
@@ -11,7 +9,7 @@ def get_all_beneficiaries() -> list[dict]:
         rows = connection.execute("""
             SELECT *
             FROM beneficiaries
-            ORDER BY lastname COLLATE NOCASE ASC, name COLLATE NOCASE ASC
+            ORDER BY LOWER(lastname) ASC, LOWER(name) ASC
         """).fetchall()
         return [dict(row) for row in rows]
     finally:
@@ -24,7 +22,7 @@ def get_beneficiary_by_id(beneficiary_id: int) -> dict | None:
         row = connection.execute("""
             SELECT *
             FROM beneficiaries
-            WHERE id = ?
+            WHERE id = %s
         """, (beneficiary_id,)).fetchone()
         return dict(row) if row else None
     finally:
@@ -42,7 +40,8 @@ def create_beneficiary(data: dict, responsible_user_id: int | None = None) -> di
                 rut, name, lastname, phone, address, commune,
                 house, social_situation, program, status, priority, observations
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
         """, (
             data["rut"],
             data["name"],
@@ -58,7 +57,8 @@ def create_beneficiary(data: dict, responsible_user_id: int | None = None) -> di
             data.get("observations"),
         ))
 
-        beneficiary_id = cursor.lastrowid
+        row_inserted = cursor.fetchone()
+        beneficiary_id = row_inserted["id"] if isinstance(row_inserted, dict) else row_inserted[0]
 
         # Insertar atenciones iniciales si vienen en el payload
         attentions = data.get("attentions", [])
@@ -68,7 +68,7 @@ def create_beneficiary(data: dict, responsible_user_id: int | None = None) -> di
                     beneficiary_id, location_type, site_name, parish_name,
                     address, request, reason, attention_date, responsible_user_id
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP), ?)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, COALESCE(%s, CURRENT_TIMESTAMP), %s)
             """, (
                 beneficiary_id,
                 att.get("location_type"),
@@ -84,7 +84,7 @@ def create_beneficiary(data: dict, responsible_user_id: int | None = None) -> di
         connection.commit()
 
         row = connection.execute("""
-            SELECT * FROM beneficiaries WHERE id = ?
+            SELECT * FROM beneficiaries WHERE id = %s
         """, (beneficiary_id,)).fetchone()
 
         return dict(row)
@@ -105,20 +105,20 @@ def update_beneficiary(beneficiary_id: int, data: dict) -> dict | None:
         cursor = connection.execute("""
             UPDATE beneficiaries
             SET
-                rut = ?,
-                name = ?,
-                lastname = ?,
-                phone = ?,
-                address = ?,
-                commune = ?,
-                house = ?,
-                social_situation = ?,
-                program = ?,
-                status = ?,
-                priority = ?,
-                observations = ?,
+                rut = %s,
+                name = %s,
+                lastname = %s,
+                phone = %s,
+                address = %s,
+                commune = %s,
+                house = %s,
+                social_situation = %s,
+                program = %s,
+                status = %s,
+                priority = %s,
+                observations = %s,
                 update_date = CURRENT_TIMESTAMP
-            WHERE id = ?
+            WHERE id = %s
         """, (
             data["rut"],
             data["name"],
@@ -141,7 +141,7 @@ def update_beneficiary(beneficiary_id: int, data: dict) -> dict | None:
             return None
 
         row = connection.execute("""
-            SELECT * FROM beneficiaries WHERE id = ?
+            SELECT * FROM beneficiaries WHERE id = %s
         """, (beneficiary_id,)).fetchone()
 
         return dict(row) if row else None
@@ -161,13 +161,13 @@ def delete_beneficiary(beneficiary_id: int) -> bool:
     try:
         cursor = connection.execute("""
             DELETE FROM beneficiaries
-            WHERE id = ?
+            WHERE id = %s
         """, (beneficiary_id,))
 
         connection.commit()
         return cursor.rowcount > 0
 
-    except sqlite3.IntegrityError:
+    except Exception:
         connection.rollback()
         raise
     finally:
@@ -188,7 +188,7 @@ def get_attentions_by_beneficiary(beneficiary_id: int) -> list[dict]:
             FROM beneficiary_attentions AS a
             INNER JOIN beneficiaries AS b
                 ON b.id = a.beneficiary_id
-            WHERE a.beneficiary_id = ?
+            WHERE a.beneficiary_id = %s
             ORDER BY a.attention_date DESC, a.id DESC
         """, (beneficiary_id,)).fetchall()
 
@@ -201,7 +201,7 @@ def create_beneficiary_attention(data: dict) -> dict | None:
     connection = get_connection()
     try:
         beneficiary = connection.execute("""
-            SELECT id FROM beneficiaries WHERE id = ?
+            SELECT id FROM beneficiaries WHERE id = %s
         """, (data["beneficiary_id"],)).fetchone()
 
         if beneficiary is None:
@@ -212,7 +212,8 @@ def create_beneficiary_attention(data: dict) -> dict | None:
                 beneficiary_id, location_type, site_name, parish_name,
                 address, request, reason, attention_date, responsible_user_id
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP), ?)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, COALESCE(%s, CURRENT_TIMESTAMP), %s)
+            RETURNING id
         """, (
             data["beneficiary_id"],
             data["location_type"],
@@ -225,11 +226,13 @@ def create_beneficiary_attention(data: dict) -> dict | None:
             data.get("responsible_user_id"),
         ))
 
+        row_inserted = cursor.fetchone()
+        attention_id = row_inserted["id"] if isinstance(row_inserted, dict) else row_inserted[0]
+
         connection.commit()
-        attention_id = cursor.lastrowid
 
         row = connection.execute("""
-            SELECT * FROM beneficiary_attentions WHERE id = ?
+            SELECT * FROM beneficiary_attentions WHERE id = %s
         """, (attention_id,)).fetchone()
 
         return dict(row) if row else None
@@ -246,7 +249,7 @@ def delete_beneficiary_attention(beneficiary_id: int, attention_id: int) -> bool
     try:
         cursor = connection.execute("""
             DELETE FROM beneficiary_attentions
-            WHERE id = ? AND beneficiary_id = ?
+            WHERE id = %s AND beneficiary_id = %s
         """, (attention_id, beneficiary_id))
 
         connection.commit()
