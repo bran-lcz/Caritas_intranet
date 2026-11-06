@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent
 SQLITE_PATH = BASE_DIR.parent / "database.db"
 
 def get_connection():
-    if ENVIRONMENT == "production" or DATABASE_URL.startswith("postgresql"):
+    if ENVIRONMENT == "production" or DATABASE_URL.startswith("postgresql") or DATABASE_URL.startswith("postgres"):
         import psycopg
         from psycopg.rows import dict_row
         
