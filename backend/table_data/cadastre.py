@@ -139,9 +139,11 @@ def _filter_fields(equipment_type: str, data: dict) -> dict:
 
 
 def _get_row_as_dict(row):
-    """Convierte una fila SQLite en diccionario."""
+    """Convierte una fila de base de datos en diccionario."""
 
-    return dict(row) if row is not None else None
+    if row is None:
+        return None
+    return dict(row)
 
 # ============================================================
 # CREATE — CREAR EQUIPO
@@ -161,20 +163,22 @@ def _create_equipment(equipment_type: str, data: dict) -> int:
     fields["created_at"] = created_at
 
     columns = ", ".join(fields.keys())
-    placeholders = ", ".join("?" for _ in fields)
+    placeholders = ", ".join("%s" for _ in fields)
 
     sql = f"""
         INSERT INTO {config['table']} ({columns})
         VALUES ({placeholders})
+        RETURNING id
     """
 
     connection = get_connection()
 
     try:
         cursor = connection.execute(sql, tuple(fields.values()))
+        row_inserted = cursor.fetchone()
         connection.commit()
 
-        return cursor.lastrowid
+        return row_inserted["id"] if isinstance(row_inserted, dict) else row_inserted[0]
 
     except Exception:
         connection.rollback()
@@ -217,7 +221,7 @@ def _get_equipment_by_id(equipment_type: str, equipment_id: int) -> dict | None:
             f"""
             SELECT *
             FROM {config['table']}
-            WHERE id = ?
+            WHERE id = %s
             LIMIT 1
             """,
             (equipment_id,),
@@ -238,7 +242,7 @@ def _update_equipment(equipment_type: str, equipment_id: int, data: dict) -> boo
         raise ValueError("No se recibieron campos para actualizar.")
 
     assignments = ", ".join(
-        f"{field} = ?" for field in fields
+        f"{field} = %s" for field in fields
     )
 
     values = list(fields.values())
@@ -251,7 +255,7 @@ def _update_equipment(equipment_type: str, equipment_id: int, data: dict) -> boo
             f"""
             UPDATE {config['table']}
             SET {assignments}
-            WHERE id = ?
+            WHERE id = %s
             """,
             tuple(values),
         )
@@ -275,13 +279,13 @@ def _delete_equipment(equipment_type: str, equipment_id: int) -> bool:
         cursor = connection.execute(
             f"""
             DELETE FROM {config['table']}
-            WHERE id = ?
+            WHERE id = %s
             """,
             (equipment_id,),
         )
         connection.commit()
         return cursor.rowcount > 0
-    
+     
     except Exception:
         connection.rollback()
         raise
