@@ -16,6 +16,6 @@ if ($esLocal) {
     define('BASE_URL', 'http://localhost:8000/');
 } else {
     // URLs definitivas cuando lo subas a producción
-    define('API_BASE_URL', 'https://caritas-intranet.onrender.com');
+    define('API_BASE_URL', 'https://api-caritas-intranet.onrender.com');
     define('BASE_URL', 'https://caritasintranet.cl/');
 }
