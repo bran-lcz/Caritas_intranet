@@ -1,12 +1,12 @@
 import os
-from database.database import get_connection, ENVIRONMENT
+from database.database import get_connection, ENVIRONMENT, DATABASE_URL
 
 # ===========================================
 # CONFIGURACIÓN DE TIPOS SEGÚN EL MOTOR
 # ===========================================
-IS_POSTGRES = (ENVIRONMENT == "production")
+# Detección automática blindada: si estamos en production O la URL es de postgres
+IS_POSTGRES = (ENVIRONMENT == "production") or ("postgres" in str(DATABASE_URL).lower())
 
-# En Postgres usamos SERIAL, en SQLite INTEGER PRIMARY KEY AUTOINCREMENT
 PK_AUTO = "SERIAL PRIMARY KEY" if IS_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
 
 
