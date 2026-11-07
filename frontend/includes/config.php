@@ -16,5 +16,5 @@ if ($esLocal) {
 } else {
     // URLs definitivas con tu dominio personalizado
     define('API_BASE_URL', 'https://api-caritas-intranet.onrender.com');
-    define('BASE_URL', 'https://caritasintranet.cl/');
+    define('BASE_URL', 'https://caritas-intranet.onrender.com/');
 }
