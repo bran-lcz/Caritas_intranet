@@ -4,11 +4,14 @@ from pathlib import Path
 ENVIRONMENT = os.getenv("ENVIRONMENT", "local")
 DATABASE_URL = os.getenv("DATABASE_URL", "")
 
+# Bandera global para saber si estamos usando PostgreSQL
+IS_POSTGRES = ENVIRONMENT == "production" or DATABASE_URL.startswith("postgresql") or DATABASE_URL.startswith("postgres")
+
 BASE_DIR = Path(__file__).resolve().parent
 SQLITE_PATH = BASE_DIR.parent / "database.db"
 
 def get_connection():
-    if ENVIRONMENT == "production" or DATABASE_URL.startswith("postgresql") or DATABASE_URL.startswith("postgres"):
+    if IS_POSTGRES:
         import psycopg
         from psycopg.rows import dict_row
         
