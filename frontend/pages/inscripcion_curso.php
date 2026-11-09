@@ -132,11 +132,20 @@ $pagina_titulo = $cursoData ? "Inscripción: " . $cursoData["title"] . " | Cári
 
                 <!-- DETALLES DEL CURSO -->
                 <div class="course-detail-card" style="display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; background: var(--white); padding: 2.5rem; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 2.5rem;">
+                    <?php 
+                        $imgUrlDetalle = $cursoData["image_url"] ?? "";
+                        if (!empty($imgUrlDetalle)) {
+                            if (!preg_match("~^(?:f|ht)tps?://~i", $imgUrlDetalle)) {
+                                $imgUrlDetalle = API_BASE_URL . "/uploads/" . ltrim($imgUrlDetalle, "/");
+                            }
+                        }
+                    ?>
                     <div style="flex: 0 0 280px; max-width: 100%;">
-                        <?php if (!empty($cursoData["image_url"])): ?>
-                            <img src="<?= API_BASE_URL . "/uploads/" . htmlspecialchars($cursoData["image_url"], ENT_QUOTES, "UTF-8") ?>" 
-                                 alt="Imagen del curso" 
-                                 style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border);">
+                        <?php if (!empty($imgUrlDetalle)): ?>
+                            <img src="<?= htmlspecialchars($imgUrlDetalle, ENT_QUOTES, "UTF-8") ?>" 
+                                alt="Imagen del curso" 
+                                style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border);"
+                                onerror="this.onerror=null; this.style.display='none';">
                         <?php else: ?>
                             <div style="width: 100%; height: 180px; background: var(--background); display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--text-muted);">
                                 Sin imagen disponible
