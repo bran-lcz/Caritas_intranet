@@ -37,6 +37,7 @@ def startup():
     create_tables_inventory()
     create_tables_finance()
     create_tables_training()
+    create_default_host_master()
 
 
 # ============================================================
@@ -180,6 +181,29 @@ def register(data: RegisterPublicData):
         "user_id": user_id,
         "status": "Activo"
     }
+
+# ============================================================
+# CREACIÓN AUTOMÁTICA DEL HOST MASTER EN EL ARRANQUE
+# ============================================================
+
+def create_default_host_master():
+    """Verifica y crea el usuario Host Master por defecto si no existe."""
+    try:
+        existing = get_user_by_username("admin")
+        if not existing:
+            create_user(
+                rut="12345678-9",
+                name="Administrador",
+                lastname="Host",
+                username="admin",
+                email="coriab42@gmail.com",
+                password="123456",
+                role="Host Master",
+                house="Administración central"
+            )
+            print("¡Usuario Host Master creado automáticamente en el arranque!")
+    except Exception as e:
+        print(f"Aviso en la creación del Host Master: {e}")
 
 
 # ============================================================
