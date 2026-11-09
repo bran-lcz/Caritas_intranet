@@ -36,6 +36,7 @@ $titulosPhp = [
     "formacion" => ["Formación", "Cursos y actividades formativas"],
     "ingresar_curso" => ["Ingresar Curso", "Registro de un nuevo curso"],
     "editar_curso" => ["Editar Curso", "Administrar la información del curso"],
+    "participantes_curso" => ["Participantes del Curso", "Listado de participantes inscritos en el curso"],
 ];
 
 // Detectar la vista actual desde la URL (o "inicio" por defecto)
