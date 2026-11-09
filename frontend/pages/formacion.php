@@ -6,6 +6,23 @@ require_once __DIR__ . '/../includes/config.php';
 
 $pagina_titulo = "Formación | Cáritas Calama";
 $nombre_organizacion = "Cáritas Calama";
+
+// Consumir los cursos activos desde tu API de FastAPI para el catálogo público
+$cursosList = [];
+$ch = curl_init(API_BASE_URL . "/api/formacion/cursos-publicos"); 
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPGET => true,
+    CURLOPT_HTTPHEADER => ["Accept: application/json"],
+]);
+$respCursos = curl_exec($ch);
+    $codeCursos = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    if ($codeCursos === 200 && $respCursos) {
+        $dataCursos = json_decode($respCursos, true);
+        if ($dataCursos && ($dataCursos["success"] ?? false)) {
+            $cursosList = $dataCursos["courses"] ?? [];
+        }
+    }
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -69,7 +86,7 @@ $nombre_organizacion = "Cáritas Calama";
     <main>
 
         <!-- =================================================
-             PRESENTACIÓN PRINCIPAL
+            PRESENTACIÓN PRINCIPAL
         ================================================== -->
         <section class="hero">
             <div class="container hero-content">
@@ -115,55 +132,7 @@ $nombre_organizacion = "Cáritas Calama";
         </section>
 
         <!-- =================================================
-             SOBRE CÁRITAS
-        ================================================== -->
-        <section class="section about" id="nosotros">
-            <div class="container about-content">
-
-                <div class="about-copy">
-                    <span class="eyebrow">Quiénes somos</span>
-                    <h2>Una labor centrada en las personas</h2>
-                    <p>
-                        Cáritas Calama trabaja desde el compromiso social,
-                        la solidaridad y el acompañamiento constante a las comunidades.
-                    </p>
-                    <p>
-                        A través de nuestros ejes formativos, buscamos potenciar habilidades
-                        y ofrecer oportunidades de crecimiento colectivo.
-                    </p>
-                </div>
-
-                <div class="about-points">
-                    <article class="about-point">
-                        <div class="point-icon" aria-hidden="true">♡</div>
-                        <div>
-                            <h3>Compromiso social</h3>
-                            <p>Promovemos la educación y el apoyo mutuo en la comunidad.</p>
-                        </div>
-                    </article>
-
-                    <article class="about-point">
-                        <div class="point-icon" aria-hidden="true">✧</div>
-                        <div>
-                            <h3>Participación activa</h3>
-                            <p>Facilitamos espacios abiertos de aprendizaje y diálogo constructivo.</p>
-                        </div>
-                    </article>
-
-                    <article class="about-point">
-                        <div class="point-icon" aria-hidden="true">▤</div>
-                        <div>
-                            <h3>Formación continua</h3>
-                            <p>Cursos y talleres diseñados para responder a las necesidades locales.</p>
-                        </div>
-                    </article>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =================================================
-             FORMACIÓN (CATÁLOGO / SECCIÓN PRINCIPAL)
+            FORMACIÓN (CATÁLOGO DINÁMICO)
         ================================================== -->
         <section class="section opportunities" id="formacion">
             <div class="container">
@@ -172,49 +141,39 @@ $nombre_organizacion = "Cáritas Calama";
                     <span class="eyebrow">Aprender y crecer</span>
                     <h2>Programas de Formación</h2>
                     <p>
-                        Descubre los espacios de capacitación y desarrollo que tenemos preparados.
+                        Descubre los espacios de capacitación y desarrollo que tenemos preparados. Inscríbete y participa.
                     </p>
                 </div>
 
                 <div class="opportunity-grid">
-
-                    <article class="opportunity-card">
-                        <div class="opportunity-icon" aria-hidden="true">▤</div>
-                        <h3>Talleres Comunitarios</h3>
-                        <p>
-                            Capacitaciones presenciales enfocadas en el liderazgo social,
-                            gestión de proyectos comunitarios y apoyo solidario.
-                        </p>
-                        <span class="eyebrow">Próximamente inscripciones</span>
-                    </article>
-
-                    <article class="opportunity-card">
-                        <div class="opportunity-icon" aria-hidden="true">💡</div>
-                        <h3>Cursos de Desarrollo Humano</h3>
-                        <p>
-                            Módulos orientados al fortalecimiento de competencias personales,
-                            convivencia y resiliencia comunitaria.
-                        </p>
-                        <span class="eyebrow">En preparación</span>
-                    </article>
-
+                    <?php if (empty($cursosList)): ?>
+                        <p style="text-align: center; grid-column: 1 / -1; color: #666;">No hay cursos disponibles en este momento. ¡Pronto más novedades!</p>
+                    <?php else: ?>
+                        <?php foreach ($cursosList as $curso): ?>
+                            <article class="opportunity-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                                <div>
+                                    <?php if (!empty($curso["image_url"])): ?>
+                                        <img src="<?= API_BASE_URL . "/uploads/" . htmlspecialchars($curso["image_url"], ENT_QUOTES, "UTF-8") ?>" 
+                                             alt="Imagen del curso" 
+                                             style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem;">
+                                    <?php endif; ?>
+                                    <span class="social-house-badge"><?= htmlspecialchars($curso["category"] ?? "General", ENT_QUOTES, "UTF-8") ?></span>
+                                    <h3 style="margin-top: 0.5rem;"><?= htmlspecialchars($curso["title"] ?? "", ENT_QUOTES, "UTF-8") ?></h3>
+                                    <p>
+                                        <?= nl2br(htmlspecialchars(substr($curso["description"] ?? "", 0, 120), ENT_QUOTES, "UTF-8")) ?>...
+                                    </p>
+                                </div>
+                                <div style="margin-top: 1.5rem;">
+                                    <!-- Botón para ir al detalle / formulario de inscripción de este curso -->
+                                    <a href="inscripcion_curso.php?id=<?= $curso["id"] ?>" class="button button-primary" style="width: 100%; text-align: center; box-sizing: border-box;">
+                                        Ver detalles e Inscribirme
+                                    </a>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </div>
 
-            </div>
-        </section>
-
-        <!-- =================================================
-             LLAMADO A LA ACCIÓN (INTRANET)
-        ================================================== -->
-        <section class="call-to-action">
-            <div class="container">
-                <h2>¿Eres parte del equipo o administrador?</h2>
-                <p>
-                    Accede al panel de control interno y al explorador de archivos de la intranet.
-                </p>
-                <a class="button" href="<?= BASE_URL ?>intranet/login.php">
-                    Entrar a la Intranet
-                </a>
             </div>
         </section>
 
