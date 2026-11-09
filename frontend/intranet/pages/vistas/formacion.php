@@ -187,6 +187,7 @@ function formacionEscape($valor): string
                 <thead>
                     <tr>
                         <th scope="col">N°</th>
+                        <th scope="col">Miniatura</th>
                         <th scope="col">Título</th>
                         <th scope="col">Categoría</th>
                         <th scope="col">Modalidad</th>
@@ -199,13 +200,13 @@ function formacionEscape($valor): string
                 <tbody id="course-table-body">
                     <?php if ($errorFormacion !== ""): ?>
                         <tr>
-                            <td colspan="8" class="social-empty">
+                            <td colspan="9" class="social-empty">
                                 <?= formacionEscape($errorFormacion) ?>
                             </td>
                         </tr>
                     <?php elseif (empty($coursesList)): ?>
                         <tr>
-                            <td colspan="8" class="social-empty">
+                            <td colspan="9" class="social-empty">
                                 No hay cursos registrados en el sistema.
                             </td>
                         </tr>
@@ -218,6 +219,7 @@ function formacionEscape($valor): string
                                 $courseModality = trim((string) ($course["modality"] ?? "Online"));
                                 $courseDuration = (int) ($course["duration"] ?? 0);
                                 $courseDescription = trim((string) ($course["description"] ?? ""));
+                                $courseImageUrl = trim((string) ($course["image_url"] ?? ""));
                                 
                                 $isActive = (int) ($course["is_active"] ?? 1) === 1;
                                 $statusText = $isActive ? "Disponible" : "No disponible";
@@ -241,12 +243,31 @@ function formacionEscape($valor): string
                                     $courseDescription,
                                     $statusText,
                                 ]);
+
+                                $imagenUrlFinal = $courseImageUrl;
+                                if (!empty($imagenUrlFinal) && !str_starts_with($imagenUrlFinal, "http") && !str_starts_with($imagenUrlFinal, "/")) {
+                                    // Ajusta esta ruta según dónde esté expuesta la carpeta uploads en tu entorno
+                                    $imagenUrlFinal = API_BASE_URL . "/uploads/" . $imagenUrlFinal;
+                                }
                             ?>
                             <tr
                                 data-course-id="<?= $courseId ?>"
                                 data-search="<?= formacionEscape($searchText) ?>"
+                                data-image-url="<?= formacionEscape($imagenUrlFinal) ?>"
+                                data-title="<?= formacionEscape($courseTitle) ?>"
+                                data-category="<?= formacionEscape($courseCategory) ?>"
+                                data-modality="<?= formacionEscape($courseModality) ?>"
+                                data-duration="<?= $courseDuration ?>"
+                                data-description="<?= formacionEscape($courseDescription) ?>"
                             >
                                 <td><?= $index + 1 ?></td>
+                                <td>
+                                    <?php if (!empty($courseImageUrl)): ?>
+                                        <img src="<?= formacionEscape($imagenUrlFinal) ?>" alt="Miniatura" style="width: 45px; height: 32px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;">
+                                    <?php else: ?>
+                                        <span style="font-size: 11px; color: #888; font-style: italic;">Sin imagen</span>
+                                    <?php endif; ?>
+                                </td>
                                 <td><strong><?= formacionEscape($courseTitle) ?></strong></td>
                                 <td>
                                     <span class="social-house-badge">
