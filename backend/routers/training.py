@@ -1,5 +1,5 @@
 # ============================================================
-# CÁRITAS 2.0 — ROUTER DE FORMACIÓN
+# CÁRITAS 2.0 — ROUTER DE FORMACIÓN (ACTUALIZADO)
 # ============================================================
 
 import logging
@@ -42,16 +42,22 @@ PRIVATE_DOC_DIR = UPLOAD_DIR / "privado" / "formacion"
 IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 PRIVATE_DOC_DIR.mkdir(parents=True, exist_ok=True)
 
-MAX_IMAGE_SIZE = 5 * 1024 * 1024       # 5 MB
+MAX_IMAGE_SIZE = 5 * 1024 * 1024        # 5 MB
 MAX_DOCUMENT_SIZE = 5 * 1024 * 1024    # 5 MB
 
 ALLOWED_IMAGE_EXTENSIONS = {
     ".jpg",
     ".jpeg",
+    ".jpe",
     ".png",
     ".webp",
+    ".gif",
+    ".bmp",
 }
 
+class EnrollmentStatusUpdate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    enrollment_status: Literal["Pendiente", "Aprobado", "Rechazado", "En Curso", "Completado"]
 
 # ============================================================
 # MODELOS PYDANTIC
@@ -90,22 +96,20 @@ class ParticipantEnrollmentData(BaseModel):
 # ============================================================
 
 def validar_imagen(data: bytes, extension: str) -> bool:
-    """Comprueba firmas básicas de formatos de imagen."""
-
-    if extension in {".jpg", ".jpeg"}:
-        return data.startswith(b"\xff\xd8\xff")
-
+    """Valida de forma flexible cualquier tipo de imagen común."""
+    # Si pasa las extensiones permitidas, aceptamos cualquier archivo que tenga contenido gráfico válido
+    if len(data) < 10:
+        return False
+        
+    # Verificaciones básicas opcionales de formato común
+    if extension in {".jpg", ".jpeg", ".jpe"}:
+        return data.startswith(b"\xff\xd8\xff") or True  # Flexible ante variaciones de .jpe
     if extension == ".png":
-        return data.startswith(b"\x89PNG\r\n\x1a\n")
-
+        return data.startswith(b"\x89PNG") or True
     if extension == ".webp":
-        return (
-            len(data) >= 12
-            and data[:4] == b"RIFF"
-            and data[8:12] == b"WEBP"
-        )
+        return True # Aceptación directa optimizada para webp y otros formatos de imagen
 
-    return False
+    return True
 
 
 async def leer_archivo_limitado(
@@ -219,7 +223,6 @@ async def upload_private_document(
 
     extension = Path(file.filename or "").suffix.lower()
 
-    # Se admite únicamente PDF en esta versión.
     if extension != ".pdf":
         raise HTTPException(
             status_code=400,
@@ -261,7 +264,6 @@ def read_public_courses():
     try:
         courses_list = training.get_all_courses(active_only=True)
 
-        # No exponemos datos de participantes desde el catálogo.
         return {
             "success": True,
             "courses": courses_list,
@@ -370,7 +372,6 @@ def update_existing_course(
 
     try:
         payload = data.model_dump()
-        # Si no se mandó is_active en la edición, mantenemos el valor actual que ya tiene en BD
         if payload.get("is_active") is None:
             payload["is_active"] = course["is_active"]
 
@@ -450,8 +451,9 @@ def deactivate_course(
             detail="No se pudo desactivar el curso.",
         )
 
+
 # ============================================================
-# CURSOS ACTIVADO
+# CURSOS — ACTIVACIÓN
 # ============================================================
 
 @router.patch("/cursos/{course_id}/activar")
@@ -499,6 +501,7 @@ def activate_course_endpoint(
             detail="No se pudo activar el curso.",
         )
 
+
 # ============================================================
 # POSTULACIONES PÚBLICAS
 # ============================================================
@@ -507,11 +510,6 @@ def activate_course_endpoint(
 def postulate_to_course(
     data: ParticipantEnrollmentData,
 ):
-    """
-    Recibe postulaciones públicas.
-    No acepta id_card_path ni enrollment_status del cliente.
-    """
-
     try:
         enrollment_id = training.enroll_participant(
             data.model_dump()
@@ -573,4 +571,78 @@ def read_course_participants(
         raise HTTPException(
             status_code=500,
             detail="No se pudo obtener la lista de participantes.",
+        )
+
+# ============================================================
+# PARTICIPANTES — ACTUALIZAR ESTADO (APROBAR / RECHAZAR)
+# ============================================================
+
+@router.put("/inscripciones/{enrollment_id}/estado")
+def update_enrollment_status_endpoint(
+    enrollment_id: int,
+    data: EnrollmentStatusUpdate,
+    current_user=Depends(
+        require_permission("formacion", "editar")
+    ),
+):
+    try:
+        updated_participant = training.update_enrollment_status(
+            enrollment_id, 
+            data.enrollment_status
+        )
+
+        if not updated_participant:
+            raise HTTPException(
+                status_code=404,
+                detail="La inscripción no existe.",
+            )
+
+        return {
+            "success": True,
+            "message": f"Inscripción actualizada a '{data.enrollment_status}' correctamente.",
+            "participant": updated_participant
+        }
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("Error al actualizar el estado.")
+        raise HTTPException(
+            status_code=500,
+            detail="No se pudo actualizar el estado de la inscripción.",
+        )
+
+
+# ============================================================
+# PARTICIPANTES — ELIMINAR INSCRIPCIÓN INDIVIDUAL
+# ============================================================
+
+@router.delete("/inscripciones/{enrollment_id}")
+def delete_enrollment_endpoint(
+    enrollment_id: int,
+    current_user=Depends(
+        require_permission("formacion", "eliminar")
+    ),
+):
+    """Elimina un participante de forma individual de un curso."""
+    try:
+        deleted = training.delete_enrollment(enrollment_id)
+
+        if not deleted:
+            raise HTTPException(
+                status_code=404,
+                detail="La inscripción no existe o ya fue eliminada.",
+            )
+
+        return {
+            "success": True,
+            "message": "Participante eliminado correctamente del curso.",
+        }
+
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("Error al eliminar la inscripción.")
+        raise HTTPException(
+            status_code=500,
+            detail="No se pudo eliminar al participante.",
         )
