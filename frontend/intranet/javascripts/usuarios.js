@@ -205,7 +205,19 @@
     function eliminarUsuario(id) {
         usuarioAEliminar = id;
         const modal = document.getElementById("delete-modal");
-        if (modal) modal.classList.add("show");
+        if (modal) {
+            modal.classList.add("show");
+            modal.style.display = "flex"; // Asegura que se muestre si usa flex en CSS
+        }
+    }
+
+    function cerrarModalEliminar() {
+        const modal = document.getElementById("delete-modal");
+        if (modal) {
+            modal.classList.remove("show");
+            modal.style.display = "none";
+        }
+        usuarioAEliminar = null;
     }
 
     async function confirmarEliminar() {
@@ -213,8 +225,11 @@
         const idUsuario = usuarioAEliminar;
         const modal = document.getElementById("delete-modal");
         if (!modal) return;
-        const botonCancelar = modal.querySelector(".modal-cancel");
-        const botonEliminar = modal.querySelector(".modal-delete");
+
+        // Selectores flexibles para encontrar los botones del modal
+        const botonCancelar = modal.querySelector(".modal-cancel") || modal.querySelector("button[data-action='cancel']") || modal.querySelector("button:not(.modal-delete)");
+        const botonEliminar = modal.querySelector(".modal-delete") || modal.querySelector("button[data-action='delete']") || modal.querySelector(".btn-danger");
+
         modal.classList.add("processing");
         if (botonCancelar) botonCancelar.disabled = true;
         if (botonEliminar) {
@@ -222,31 +237,35 @@
             botonEliminar.dataset.textoOriginal = botonEliminar.textContent;
             botonEliminar.textContent = "Eliminando...";
         }
+
         try {
             const datos = new FormData();
             datos.append("tipo", "usuario");
             datos.append("id", String(idUsuario));
+            
             const respuesta = await fetch("../includes/eliminacion.php", {
                 method: "POST",
                 body: datos,
                 credentials: "same-origin",
                 headers: { "Accept": "application/json" }
             });
+            
             const data = await respuesta.json();
             if (!respuesta.ok || data.success !== true) {
                 throw new Error(data.message || "No se pudo eliminar el usuario.");
             }
-            modal.classList.remove("show");
-            if (typeof cerrarModalEliminar === "function") {
-                cerrarModalEliminar();
-            }
+
+            cerrarModalEliminar();
+
             if (typeof mostrarNotificacion === "function") {
                 mostrarNotificacion("success", "Usuario eliminado", data.message || "El usuario fue eliminado correctamente.");
             }
-            const contenedorActual = document.getElementById("contenido-vista");
-            filtrarUsuarios(contenedorActual);
+
             if (typeof window.cargarVistaIntranet === "function") {
                 window.cargarVistaIntranet("usuarios");
+            } else {
+                const contenedorActual = document.getElementById("contenido-vista");
+                filtrarUsuarios(contenedorActual);
             }
         } catch (error) {
             console.error("Error al eliminar usuario:", error);
@@ -264,6 +283,33 @@
         }
     }
 
+    function configurarModalEliminacion(contenedor) {
+        const modal = document.getElementById("delete-modal");
+        if (!modal || modal.dataset.listenerConfigured === "true") return;
+        modal.dataset.listenerConfigured = "true";
+
+        // Botón de cancelar genérico dentro del modal
+        const botonCancelar = modal.querySelector(".modal-cancel") || modal.querySelector("button[data-action='cancel']");
+        if (botonCancelar) {
+            botonCancelar.addEventListener("click", (e) => {
+                e.preventDefault();
+                cerrarModalEliminar();
+            });
+        }
+
+        // Botón de confirmar eliminación dentro del modal
+        const botonConfirmar = modal.querySelector(".modal-delete") || modal.querySelector("button[data-action='delete']");
+        if (botonConfirmar) {
+            // Reemplazamos el nodo para limpiar listeners duplicados anteriores
+            const nuevoBoton = botonConfirmar.cloneNode(true);
+            botonConfirmar.parentNode.replaceChild(nuevoBoton, botonConfirmar);
+            nuevoBoton.addEventListener("click", (e) => {
+                e.preventDefault();
+                confirmarEliminar();
+            });
+        }
+    }
+
     function inicializarUsuarios(contenedor) {
         const elementos = obtenerElementosUsuarios(contenedor);
         if (!elementos.tablaUsuarios) return;
@@ -273,6 +319,7 @@
         actualizarRadioSede(contenedor);
         configurarPaginacion(contenedor);
         configurarBuscador(contenedor);
+        configurarModalEliminacion(contenedor);
         filtrarUsuarios(contenedor);
     }
 
