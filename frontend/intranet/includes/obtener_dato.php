@@ -83,6 +83,10 @@ switch ($tipo) {
         $url = API_BASE_URL . "/api/formacion/cursos/" . $id;
         break;
 
+    case "participantes_curso": // <--- ¡Añadido para evitar el error 400!
+        $url = API_BASE_URL . "/api/formacion/cursos/" . $id . "/participantes";
+        break;
+
     case "catastro":
         $categoria = $_GET["categoria"] ?? $_GET["equipment_type"] ?? "";
 
@@ -179,6 +183,14 @@ if ($tipo === "curso") {
     responder($codigoHttp, [
         "success" => true,
         "curso" => $resultado
+    ]);
+}
+
+// Envuelve la respuesta si es de participantes del curso
+if ($tipo === "participantes_curso") {
+    responder($codigoHttp, [
+        "success" => true,
+        "participants" => $resultado
     ]);
 }
 
