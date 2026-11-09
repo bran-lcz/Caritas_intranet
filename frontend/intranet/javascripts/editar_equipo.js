@@ -5,8 +5,8 @@
 (function () {
     "use strict";
 
-    const API_OBTENER = "/../includes/obtener_dato.php";
-    const API_ACTUALIZAR = "/../includes/actualizar_dato.php";
+    const API_OBTENER = "../includes/obtener_dato.php";
+    const API_ACTUALIZAR = "../includes/actualizar_dato.php";
 
     const SEDES = [
         "Administración central",
