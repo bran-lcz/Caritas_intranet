@@ -1,0 +1,379 @@
+/* =====================================================
+   CÁRITAS 2.0 — ESTILOS COMPLETOS DE INSCRIPCIÓN
+==================================================== */
+
+:root {
+    --primary: #262E53;
+    --primary-dark: #1D2442;
+    --secondary: #7E5F40;
+    --background: #F4F6F9;
+    --white: #FFFFFF;
+    --text: #212529;
+    --text-muted: #6C757D;
+    --border: #DEE2E6;
+    --radius: 14px;
+    --shadow: 0 8px 28px rgba(29, 36, 66, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--background);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    width: min(1120px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.section {
+    padding: 50px 0;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.section-heading h2 {
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.2;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+   BOTONES
+===================================================== */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-primary {
+    color: var(--white);
+    background: var(--primary);
+}
+
+.button-primary:hover {
+    background: var(--primary-dark);
+}
+
+.button-secondary {
+    color: var(--primary);
+    background: var(--white);
+    border-color: var(--border);
+}
+
+.button-secondary:hover {
+    background: var(--background);
+}
+
+/* =====================================================
+   CABECERA Y NAVEGACIÓN
+===================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.brand-text strong {
+    color: var(--primary);
+    font-size: 1.05rem;
+}
+
+.brand-text span {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.main-nav a:not(.button) {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:not(.button):hover {
+    color: var(--secondary);
+}
+
+.menu-toggle {
+    display: none;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    background: var(--white);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* =====================================================
+   FORMULARIO Y TARJETAS DE INSCRIPCIÓN
+===================================================== */
+
+.course-detail-card,
+.enrollment-form-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.enrollment-form-card form input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(38, 46, 83, 0.1);
+}
+
+/* =====================================================
+   PIE DE PÁGINA
+===================================================== */
+
+.site-footer {
+    margin-top: auto;
+    padding: 34px 0;
+    color: rgba(255, 255, 255, 0.8);
+    background: var(--primary-dark);
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-brand img {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+    border-radius: 8px;
+    background: var(--white);
+    object-fit: contain;
+}
+
+.footer-brand strong {
+    display: block;
+    color: var(--white);
+}
+
+.footer-brand span {
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer-links a {
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 850px) {
+    .header-content {
+        min-height: 74px;
+    }
+
+    .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 20px 20px;
+        border-bottom: 1px solid var(--border);
+        background: var(--white);
+        box-shadow: var(--shadow);
+    }
+
+    .main-nav.is-open {
+        display: flex;
+    }
+
+    .main-nav a:not(.button) {
+        padding: 12px 0;
+    }
+
+    .main-nav .button {
+        margin-top: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .enrollment-form-card form {
+        grid-template-columns: 1fr !important;
+    }
+    .enrollment-form-card form > div {
+        grid-column: span 1 !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: min(100% - 28px, 1120px);
+    }
+
+    .section {
+        padding: 40px 0;
+    }
+
+    .brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .brand-text strong {
+        font-size: 0.95rem;
+    }
+
+    .brand-text span {
+        font-size: 0.72rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
