@@ -99,7 +99,8 @@ $tiposPermitidos = [
     "usuario",
     "catastro",
     "beneficiario",
-    "inventario"
+    "inventario",
+    "inscripcion"
 ];
 
 if (
@@ -150,6 +151,10 @@ switch ($tipo) {
 
     case "inventario":
         $endpoint = "/api/inventario/productos/" . $id;
+        break;
+
+    case "inscripcion": // <--- ¡Añade este caso que faltaba!
+        $endpoint = "/api/formacion/inscripciones/" . $id;
         break;
 
     case "catastro":
