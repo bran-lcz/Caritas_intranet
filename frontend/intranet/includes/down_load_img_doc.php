@@ -15,7 +15,6 @@ if (!isset($_SESSION["usuario_id"])) {
 }
 
 $accessToken = $_SESSION["access_token"] ?? "";
-
 $accion = $_GET["action"] ?? $_POST["action"] ?? "upload";
 
 if ($accion === "upload") {
@@ -57,6 +56,14 @@ if ($accion === "upload") {
     if ($response === false) {
         http_response_code(502);
         echo json_encode(["success" => false, "message" => "Error de conexión con FastAPI: " . $curlError], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    // Validamos que FastAPI devuelva un JSON válido antes de pasarlo al cliente
+    $dataJson = json_decode($response, true);
+    if (!is_array($dataJson)) {
+        http_response_code(502);
+        echo json_encode(["success" => false, "message" => "Respuesta inválida del servidor al subir el archivo."], JSON_UNESCAPED_UNICODE);
         exit;
     }
 
