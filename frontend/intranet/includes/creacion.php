@@ -538,6 +538,7 @@ if ($tipo === "usuario") {
     $respuestaFinal["product"] = $registroCreado; // <--- ¡Incluido aquí también!
 } elseif ($tipo === "curso") {
     $registroCreado = $data["course"] ?? $data;
+    $respuestaFinal["course"] = $registroCreado;
 } else {
     $respuestaFinal["equipment"] = $registroCreado;
 }
