@@ -375,6 +375,12 @@ def update_existing_course(
         if payload.get("is_active") is None:
             payload["is_active"] = course["is_active"]
 
+        # --- PROTECCIÓN DE LA IMAGEN ---
+        # Si el payload no trae imagen (es null o vacío) pero el curso ya tenía una, conservamos la anterior.
+        if not payload.get("image_url") and course.get("image_url"):
+            payload["image_url"] = course["image_url"]
+        # -------------------------------
+
         updated = training.update_course(
             course_id,
             payload,
@@ -400,7 +406,6 @@ def update_existing_course(
             status_code=500,
             detail="No se pudo actualizar el curso.",
         )
-
 
 # ============================================================
 # CURSOS — DESACTIVACIÓN
