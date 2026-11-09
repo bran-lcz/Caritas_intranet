@@ -1252,3 +1252,247 @@ function enviarCorreoEliminacion(
         $contenido
     );
 }
+
+/* =========================================================
+   CORREO DE ACTUALIZACIÓN DE INSCRIPCIÓN A CURSO
+========================================================= */
+function enviarCorreoInscripcion(string $email, string $nombre, string $nombreCurso, string $estado): bool {
+
+    /* -----------------------------------------------------
+        PROTECCIÓN DE DATOS PARA HTML
+    ----------------------------------------------------- */
+    $nombreHtml = htmlspecialchars($nombre, ENT_QUOTES, "UTF-8");
+    $nombreCursoHtml = htmlspecialchars($nombreCurso, ENT_QUOTES, "UTF-8");
+    $estadoHtml = htmlspecialchars($estado, ENT_QUOTES, "UTF-8");
+
+    $esAprobado = ($estado === "Aprobado");
+    $badgeColor = $esAprobado ? "#28a745" : "#dc3545";
+    $mensajeEstado = $esAprobado 
+        ? "¡Nos complace informarte que tu postulación ha sido <strong>aprobada</strong>! Pronto nos pondremos en contacto contigo con los detalles de inicio."
+        : "Lamentamos informarte que en esta ocasión tu postulación ha sido <strong>rechazada</strong>. Te invitamos a estar atento a futuros cursos.";
+
+    /* -----------------------------------------------------
+        CONTENIDO DEL CORREO
+    ----------------------------------------------------- */
+    $contenido = "
+<!DOCTYPE html>
+<html lang=\"es\">
+<head>
+    <meta charset=\"UTF-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+    <title>Actualización de postulación</title>
+</head>
+<body style=\"
+    margin: 0;
+    padding: 0;
+    background-color: #F4F6F9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #212529;
+\">
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <table
+        width=\"100%\"
+        cellpadding=\"0\"
+        cellspacing=\"0\"
+        border=\"0\"
+        style=\"
+            background-color: #F4F6F9;
+            padding: 40px 15px;
+        \"
+    >
+        <tr>
+            <td align=\"center\">
+                <!-- TARJETA -->
+                <table
+                    width=\"100%\"
+                    cellpadding=\"0\"
+                    cellspacing=\"0\"
+                    border=\"0\"
+                    style=\"
+                        max-width: 560px;
+                        background-color: #FFFFFF;
+                        border-radius: 16px;
+                        overflow: hidden;
+                        box-shadow: 0 12px 36px rgba(29, 36, 66, 0.10);
+                    \"
+                >
+
+                    <!-- ENCABEZADO -->
+                    <tr>
+                        <td
+                            align=\"center\"
+                            style=\"
+                                padding: 36px 30px 24px;
+                            \"
+                        >
+                            <img
+                                src=\"cid:caritas_logo\"
+                                alt=\"Cáritas Calama\"
+                                width=\"88\"
+                                height=\"88\"
+                                style=\"
+                                    display: block;
+                                    width: 88px;
+                                    height: 88px;
+                                    object-fit: contain;
+                                    margin-bottom: 18px;
+                                \"
+                            >
+
+                            <h1 style=\"
+                                margin: 0;
+                                color: #1D2442;
+                                font-size: 24px;
+                                line-height: 1.3;
+                                font-weight: 700;
+                            \">
+                                Estado de Postulación
+                            </h1>
+
+                            <p style=\"
+                                margin: 10px 0 0;
+                                color: #6C757D;
+                                font-size: 14px;
+                                line-height: 1.6;
+                            \">
+                                Cáritas Intranet — Formación
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- CONTENIDO -->
+                    <tr>
+                        <td
+                            style=\"
+                                padding: 8px 38px 32px;
+                            \"
+                        >
+                            <p style=\"
+                                margin: 0 0 18px;
+                                color: #212529;
+                                font-size: 15px;
+                                line-height: 1.6;
+                            \">
+                                Hola <strong>{$nombreHtml}</strong>.
+                            </p>
+
+                            <p style=\"
+                                margin: 0 0 18px;
+                                color: #212529;
+                                font-size: 15px;
+                                line-height: 1.6;
+                            \">
+                                Tu postulación para el curso <strong>&quot;{$nombreCursoHtml}&quot;</strong> ha sido actualizada.
+                            </p>
+
+                            <!-- BADGE DE ESTADO -->
+                            <table
+                                width=\"100%\"
+                                cellpadding=\"0\"
+                                cellspacing=\"0\"
+                                border=\"0\"
+                            >
+                                <tr>
+                                    <td align=\"center\" style=\"padding: 15px 0 25px;\">
+                                        <span style=\"
+                                            display: inline-block;
+                                            padding: 10px 24px;
+                                            background-color: {$badgeColor};
+                                            color: #FFFFFF;
+                                            font-size: 15px;
+                                            font-weight: 700;
+                                            border-radius: 20px;
+                                            text-decoration: none;
+                                        \">
+                                            Estado: {$estadoHtml}
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p style=\"
+                                margin: 0 0 24px;
+                                color: #495057;
+                                font-size: 14px;
+                                line-height: 1.6;
+                                text-align: center;
+                            \">
+                                {$mensajeEstado}
+                            </p>
+
+                            <!-- INFORMACIÓN -->
+                            <table
+                                width=\"100%\"
+                                cellpadding=\"0\"
+                                cellspacing=\"0\"
+                                border=\"0\"
+                                style=\"
+                                    margin-top: 10px;
+                                    background-color: #F8F9FB;
+                                    border-radius: 10px;
+                                \"
+                            >
+                                <tr>
+                                    <td
+                                        style=\"
+                                            padding: 16px;
+                                        \"
+                                    >
+                                        <p style=\"
+                                            margin: 0;
+                                            color: #343D68;
+                                            font-size: 13px;
+                                            line-height: 1.6;
+                                            text-align: center;
+                                        \">
+                                            <strong>¿Tienes dudas?</strong>
+                                            <br>
+                                            Puedes comunicarte con el equipo de administración de Cáritas Calama.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    <!-- PIE -->
+                    <tr>
+                        <td
+                            style=\"
+                                padding: 20px 30px;
+                                background-color: #F8F9FB;
+                                border-top: 1px solid #E9ECEF;
+                            \"
+                        >
+                            <p style=\"
+                                margin: 0;
+                                color: #6C757D;
+                                font-size: 12px;
+                                line-height: 1.5;
+                                text-align: center;
+                            \">
+                                Cáritas Intranet
+                                <br>
+                                Este correo fue enviado automáticamente. No respondas a este mensaje.
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+    ";
+
+    return enviarCorreo(
+        $email,
+        $nombre,
+        "Actualización de postulación — Cáritas Intranet",
+        $contenido
+    );
+}
