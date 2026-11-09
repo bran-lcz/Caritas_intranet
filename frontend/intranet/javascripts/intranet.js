@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formacion: ["Formación", "Cursos y actividades formativas"],
         ingresar_curso: ["Ingresar Curso", "Registro de un nuevo curso"],
         editar_curso: ["Editar Curso", "Administrar la información del curso"],
+        participantes_curso: ["Participantes del Curso", "Listado de participantes inscritos en el curso"],
         explorador: ["Explorador de Archivos", "Auditoría de almacenamiento y sistema"]
     };
 
@@ -61,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formacion: "formacion.css",
         ingresar_curso: "ingresar_curso.css",
         editar_curso: "editar_curso.css",
+        participantes_curso: "participantes_curso.css",
         explorador: "explorador.css"
     };
 
@@ -88,6 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
         formacion: "formacion.js",
         ingresar_curso: "ingresar_curso.js",
         editar_curso: "editar_curso.js",
+        participantes_curso: "participantes_curso.js",
         explorador: "explorador.js"
     };
 
@@ -230,6 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
             formacion: "inicializarFormacion",
             ingresar_curso: "inicializarIngresarCurso",
             editar_curso: "inicializarEditarCurso",
+            participantes_curso: "inicializarParticipantesCurso",
             explorador: "inicializarExplorador"
         };
 
