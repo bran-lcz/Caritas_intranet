@@ -1,0 +1,574 @@
+/* =========================================================
+   CÁRITAS 2.0 — GESTIÓN DE PARTICIPANTES DE CURSOS
+========================================================= */
+
+.course-participants-page {
+    width: 100%;
+    color: var(--text);
+}
+
+/* =========================================================
+   ENCABEZADO
+========================================================= */
+
+.course-participants-page .social-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.course-participants-page .social-heading {
+    min-width: 0;
+}
+
+.course-participants-page .social-heading h1 {
+    margin-bottom: 5px;
+    color: var(--caritas-blue);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.course-participants-page .social-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.course-participants-page .btn-create {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    color: var(--white);
+    background: var(--caritas-blue);
+    border: 1px solid var(--caritas-blue);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.course-participants-page .btn-create:hover {
+    background: var(--caritas-dark, #1D2442);
+    border-color: var(--caritas-dark, #1D2442);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.course-participants-page .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.course-participants-page .breadcrumb a {
+    color: var(--caritas-blue);
+    text-decoration: none;
+    transition: opacity var(--transition);
+}
+
+.course-participants-page .breadcrumb a:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+.course-participants-page .breadcrumb-separator {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.course-participants-page .breadcrumb-current {
+    color: var(--caritas-blue);
+    font-weight: 600;
+}
+
+/* =========================================================
+   TARJETA DE INFORMACIÓN DEL CURSO (SUPERIOR RECTIFICADA)
+========================================================= */
+
+.course-participants-page .beneficiaries-card:first-of-type {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.course-participants-page .beneficiaries-card:first-of-type img {
+    width: 240px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.course-participants-page .beneficiaries-card:first-of-type .course-info-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-participants-page .beneficiaries-card:first-of-type .course-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.course-participants-page .beneficiaries-card:first-of-type h2 {
+    margin-bottom: 6px;
+    color: var(--caritas-blue);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.course-participants-page .beneficiaries-card:first-of-type p {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Segunda tarjeta (Contenedor de la tabla) */
+.course-participants-page .beneficiaries-card:not(:first-of-type) {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+/* =========================================================
+   ESTILOS DEFINITIVOS: TARJETA DE PARTICIPANTES (INTRANET)
+========================================================= */
+
+.course-participants-page .course-table-card {
+    display: block !important;
+    width: 100% !important;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+    overflow: hidden;
+    clear: both;
+}
+
+.course-participants-page .course-table-header {
+    display: block !important;
+    width: 100% !important;
+    padding: 18px 20px !important;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-sizing: border-box;
+}
+
+.course-participants-page .course-table-header h3 {
+    display: block !important;
+    font-size: 15px !important;
+    color: var(--caritas-blue, #262E53) !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+}
+
+.course-participants-page .beneficiaries-table-container {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto;
+    clear: both;
+}
+
+/* =========================================================
+   TABLA DE PARTICIPANTES
+========================================================= */
+
+.course-participants-page .beneficiaries-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.course-participants-page .beneficiaries-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.course-participants-page .beneficiaries-table th {
+    padding: 14px 16px;
+    color: var(--caritas-blue);
+    background: #F8F9FB;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.course-participants-page .beneficiaries-table td {
+    padding: 14px 16px;
+    color: var(--text);
+    border-bottom: 1px solid #EDF0F3;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.course-participants-page .beneficiaries-table tbody tr {
+    transition: background var(--transition);
+}
+
+.course-participants-page .beneficiaries-table tbody tr:hover {
+    background: #FAFBFD;
+}
+
+.course-participants-page .beneficiaries-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* =========================================================
+   BOTONES DE ACCIÓN MODERNOS Y FLUIDOS
+========================================================= */
+
+.course-participants-page .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.course-participants-page .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.course-participants-page .btn-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Botón Aceptar (Moderno Verde) */
+.course-participants-page .btn-accept {
+    color: #0f5132;
+    background: #e8f5ee;
+    border-color: #c8e8d5;
+}
+
+.course-participants-page .btn-accept:hover {
+    background: #d1e7dd;
+    border-color: #badbcc;
+}
+
+/* Botón Rechazar (Moderno Amarillo / Advertencia) */
+.course-participants-page .btn-reject {
+    color: #664d03;
+    background: #fff3cd;
+    border-color: #ffecb5;
+}
+
+.course-participants-page .btn-reject:hover {
+    background: #ffeeba;
+    border-color: #ffe8a1;
+}
+
+/* Botón Eliminar (Moderno Rojo) */
+.course-participants-page .btn-delete {
+    color: #842029;
+    background: #f8d7da;
+    border-color: #f5c2c7;
+}
+
+.course-participants-page .btn-delete:hover {
+    background: #f5c2c7;
+    border-color: #f1aeb5;
+}
+
+/* =========================================================
+   BADGES Y SEMÁFOROS
+========================================================= */
+
+.social-house-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 5px 9px;
+    color: var(--caritas-blue);
+    background: #EEF0F7;
+    border: 1px solid #DDE2F0;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.courses-semaforo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.courses-semaforo-vigente {
+    color: var(--success, #198754);
+    background: #E8F5EE;
+    border: 1px solid #C8E8D5;
+}
+
+.courses-semaforo-vencido {
+    color: var(--danger, #DC3545);
+    background: #FDECEC;
+    border: 1px solid #F6C9CD;
+}
+
+.courses-semaforo-por-verificar {
+    color: #806500;
+    background: #FFF3CD;
+    border: 1px solid #F7E5A2;
+}
+
+/* Estado Vacío de la Tabla */
+.course-participants-page .social-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 140px;
+    padding: 25px;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ============================================================
+   MODALES GENERALES Y DE ELIMINACIÓN (ADAPTADO)
+============================================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(29, 36, 66, 0.48);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Estilo específico para la caja del modal de eliminación */
+.delete-modal {
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(0, 0, 0, 0.1));
+    padding: 28px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(12px);
+    transition: transform 0.2s ease;
+}
+
+.modal-overlay.show .delete-modal {
+    transform: translateY(0);
+}
+
+/* Ícono de advertencia (!) */
+.delete-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FDECEC;
+    color: var(--danger, #DC3545);
+    border: 1px solid #F6C9CD;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Títulos y textos del modal de eliminación */
+.delete-modal h3 {
+    margin: 0 0 8px;
+    color: var(--caritas-blue, #262E53);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.delete-modal p {
+    margin: 0 0 12px;
+    color: var(--text-muted, #6C757D);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.delete-warning {
+    display: block;
+    margin-bottom: 22px;
+    color: var(--danger, #DC3545);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Contenedor de acciones del modal */
+.modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.modal-actions button {
+    flex: 1;
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Botón Cancelar */
+.modal-cancel {
+    background: var(--white);
+    color: var(--text, #212529);
+    border: 1px solid var(--border, #DEE2E6);
+}
+
+.modal-cancel:hover {
+    background: #F4F6F9;
+}
+
+/* Botón Eliminar / Acción Peligrosa */
+.modal-delete {
+    background: var(--danger, #DC3545);
+    color: var(--white);
+    border: 1px solid var(--danger, #DC3545);
+    box-shadow: 0 2px 5px rgba(220, 53, 69, 0.2);
+}
+
+.modal-delete:hover {
+    background: #b02a37;
+    border-color: #a52834;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   CORRECCIÓN PARA EL ESTADO VACÍO DE LA TABLA
+========================================================= */
+td.social-empty, 
+.beneficiaries-table td.social-empty {
+    display: table-cell !important;
+    text-align: center !important;
+    padding: 40px 20px !important;
+    vertical-align: middle !important;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+    .course-participants-page .social-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .course-participants-page .beneficiaries-card:first-of-type {
+        flex-direction: column;
+    }
+    
+    .course-participants-page .beneficiaries-card:first-of-type img {
+        width: 100%;
+        height: 160px;
+    }
+}
+
+@media (max-width: 600px) {
+    .course-participants-page .social-header {
+        gap: 14px;
+        margin-bottom: 17px;
+    }
+
+    .course-participants-page .social-heading h1 {
+        font-size: 19px;
+    }
+
+    .course-participants-page .social-heading p {
+        font-size: 13px;
+    }
+
+    .course-participants-page .btn-create {
+        width: 100%;
+    }
+
+    .course-participants-page .beneficiaries-card {
+        padding: 4px;
+    }
+
+    .course-participants-page .beneficiaries-table {
+        min-width: 700px;
+    }
+}
+
