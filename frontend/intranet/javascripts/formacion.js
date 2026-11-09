@@ -325,28 +325,26 @@
 
         try {
             const fila = document.querySelector(`tr[data-course-id="${cursoAProcesar}"]`);
-            if (!fila) {
-                throw new Error("No se encontró la información del curso en la tabla.");
-            }
+                if (!fila) {
+                    throw new Error("No se encontró la información del curso en la tabla.");
+                }
 
-            const celdas = fila.querySelectorAll("td");
-            const title = celdas[1] ? celdas[1].textContent.trim() : "";
-            const category = celdas[2] ? celdas[2].textContent.trim() : "";
-            const modality = celdas[3] ? celdas[3].textContent.trim() : "";
-            // Cambiado de "h" a "d" para capturar correctamente la duración en días
-            const durationTexto = celdas[4] ? celdas[4].textContent.replace("d", "").trim() : "1";
-            const duration = parseInt(durationTexto, 10) || 1;
-            const description = celdas[6] ? celdas[6].textContent.trim() : "";
+                const imageUrl = fila.dataset.imageUrl || null;
+                const title = fila.dataset.title || "";
+                const category = fila.dataset.category || "";
+                const modality = fila.dataset.modality || "";
+                const duration = parseInt(fila.dataset.duration, 10) || 1;
+                const description = fila.dataset.description || "";
 
-            const payloadActualizado = {
-                title: title || "Curso sin título",
-                category: category || "General",
-                modality: modality || "Online",
-                duration: duration,
-                description: description || "Sin descripción",
-                image_url: null,
-                is_active: estadoObjetivo
-            };
+                const payloadActualizado = {
+                    title: title,
+                    category: category,
+                    modality: modality,
+                    duration: duration,
+                    description: description,
+                    image_url: imageUrl !== "" ? imageUrl : null, // <--- Aquí se envía la imagen guardada
+                    is_active: estadoObjetivo
+                };
 
             const respuesta = await fetch(`../includes/actualizar_dato.php?tipo=curso&id=${encodeURIComponent(cursoAProcesar)}`, {
                 method: "PUT",
