@@ -1,10 +1,11 @@
 import os
-from database.database import get_connection, ENVIRONMENT
+from database.database import get_connection, ENVIRONMENT, DATABASE_URL if "DATABASE_URL" in globals() else os.getenv("DATABASE_URL", "")
 
 # ===========================================
-# CONFIGURACIÓN DE TIPOS SEGÚN EL MOTOR
+# CONFIGURACIÓN DE TIPOS SEGÚN EL MOTOR (AUTO-DETECTABLE)
 # ===========================================
-IS_POSTGRES = (ENVIRONMENT == "production")
+# Si estamos en producción O la URL de la base de datos empieza con postgres, es Postgres.
+IS_POSTGRES = (ENVIRONMENT == "production") or str(os.getenv("DATABASE_URL", "")).startswith("postgres")
 
 # En Postgres usamos SERIAL, en SQLite INTEGER PRIMARY KEY AUTOINCREMENT
 PK_AUTO = "SERIAL PRIMARY KEY" if IS_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
