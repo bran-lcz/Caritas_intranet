@@ -36,6 +36,7 @@ $accionesEspeciales = [
     "editar_producto" => "inventario",
     "ingresar_curso" => "formacion",
     "editar_curso" => "formacion",
+    "participantes_curso" => "formacion",
     "crear_documento" => "finanzas"
 ];
 
@@ -174,6 +175,13 @@ $vistas = [
         "subtitulo" => "Administrar la información del curso",
         "modulo"    => "formacion",
         "accion"    => "editar"
+    ],
+    "participantes_curso" => [
+        "archivo"   => "participantes_curso.php",
+        "titulo"    => "Participantes del Curso",
+        "subtitulo" => "Listado de participantes inscritos en el curso",
+        "modulo"    => "formacion",
+        "accion"    => "ver"
     ],
     "explorador" => [
         "archivo"   => "explorador.php",
