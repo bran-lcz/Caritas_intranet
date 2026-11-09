@@ -10,6 +10,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 require_once __DIR__ . "/config.php";
+require_once __DIR__ . "/correo/enviar_correo.php"; // <--- Importante para enviar el correo
 
 header("Content-Type: application/json; charset=UTF-8");
 header("Cache-Control: no-store");
@@ -27,11 +28,12 @@ function responder(int $codigo, array $datos): never
 }
 
 /* =========================================================
-   VALIDAR MÉTODO HTTP
+   VALIDAR MÉTODO HTTP (Acepta PUT y PATCH)
 ========================================================= */
 
-if (($_SERVER["REQUEST_METHOD"] ?? "") !== "PUT") {
-    header("Allow: PUT");
+$method = $_SERVER["REQUEST_METHOD"] ?? "";
+if (!in_array($method, ["PUT", "PATCH"], true)) {
+    header("Allow: PUT, PATCH");
 
     responder(405, [
         "success" => false,
@@ -104,8 +106,12 @@ switch ($tipo) {
         $url = API_BASE_URL . "/api/formacion/cursos/" . $id;
         break;
 
-    case "activar_curso": // <--- Añadido para procesar la reactivación por PATCH
+    case "activar_curso":
         $url = API_BASE_URL . "/api/formacion/cursos/" . $id . "/activar";
+        break;
+
+    case "inscripcion":
+        $url = API_BASE_URL . "/api/formacion/inscripciones/" . $id . "/estado";
         break;
 
     case "catastro":
@@ -158,15 +164,11 @@ if (!is_array($datos) || empty($datos)) {
     ]);
 }
 
-$metodoRequerido = ($tipo === "activar_curso") ? "PATCH" : "PUT";
+/* =========================================================
+   DETERMINAR MÉTODO PARA FASTAPI (PATCH o PUT)
+========================================================= */
 
-if (($_SERVER["REQUEST_METHOD"] ?? "") !== $metodoRequerido) {
-    header("Allow: " . $metodoRequerido);
-    responder(405, [
-        "success" => false,
-        "message" => "Método no permitido."
-    ]);
-}
+$metodoRequerido = ($tipo === "activar_curso") ? "PATCH" : "PUT";
 
 /* =========================================================
    ENVIAR ACTUALIZACIÓN A FASTAPI
@@ -175,7 +177,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") !== $metodoRequerido) {
 $ch = curl_init($url);
 
 curl_setopt_array($ch, [
-    CURLOPT_CUSTOMREQUEST => "PUT",
+    CURLOPT_CUSTOMREQUEST => $metodoRequerido,
 
     CURLOPT_POSTFIELDS => json_encode(
         $datos,
@@ -271,8 +273,25 @@ if ($codigoHttp < 200 || $codigoHttp >= 300) {
 }
 
 /* =========================================================
-   VALIDAR RESULTADO
+   VALIDAR RESULTADO Y ENVIAR CORREO SI APLICA
 ========================================================= */
+
+if ($tipo === "inscripcion" && isset($resultado["participant"])) {
+    $pData = $resultado["participant"];
+    $emailDestino = $pData["email"] ?? "";
+    $nombrePart = ($pData["first_name"] ?? "") . " " . ($pData["last_name"] ?? "");
+    $nombreCurso = $pData["course_title"] ?? "Curso de Formación";
+    $nuevoEstado = $pData["enrollment_status"] ?? "";
+
+    if (!empty($emailDestino) && filter_var($emailDestino, FILTER_VALIDATE_EMAIL)) {
+        try {
+            enviarCorreoInscripcion($emailDestino, $nombrePart, $nombreCurso, $nuevoEstado);
+        } catch (\Throwable $e) {
+            error_log("Error al enviar correo de inscripción: " . $e->getMessage());
+        }
+    }
+}
+
 if ($tipo === "beneficiario") {
     responder($codigoHttp, [
         "success" => true,
@@ -280,11 +299,20 @@ if ($tipo === "beneficiario") {
         "beneficiario" => $resultado
     ]);
 }
-if ($tipo === "inventario") { // <--- ¡Nuevo bloque para inventario!
+
+if ($tipo === "inventario") {
     responder($codigoHttp, [
         "success" => true,
         "message" => "Producto actualizado correctamente.",
         "producto" => $resultado
+    ]);
+}
+
+if ($tipo === "inscripcion") {
+    responder($codigoHttp, [
+        "success" => true,
+        "message" => "Estado de inscripción actualizado correctamente.",
+        "inscripcion" => $resultado
     ]);
 }
 
