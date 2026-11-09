@@ -152,10 +152,21 @@ $respCursos = curl_exec($ch);
                         <?php foreach ($cursosList as $curso): ?>
                             <article class="opportunity-card" style="display: flex; flex-direction: column; justify-content: space-between;">
                                 <div>
-                                    <?php if (!empty($curso["image_url"])): ?>
-                                        <img src="<?= API_BASE_URL . "/uploads/" . htmlspecialchars($curso["image_url"], ENT_QUOTES, "UTF-8") ?>" 
-                                             alt="Imagen del curso" 
-                                             style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem;">
+                                    <?php 
+                                        $imgUrl = $curso["image_url"] ?? "";
+                                        if (!empty($imgUrl)) {
+                                            // Si no es una URL completa, le anteponemos la ruta correcta de los uploads de FastAPI
+                                            if (!preg_match("~^(?:f|ht)tps?://~i", $imgUrl)) {
+                                                // Asegurémonos de limpiar barras dobles si $imgUrl ya empieza con /
+                                                $imgUrl = API_BASE_URL . "/uploads/" . ltrim($imgUrl, "/");
+                                            }
+                                        }
+                                    ?>
+                                    <?php if (!empty($imgUrl)): ?>
+                                        <img src="<?= htmlspecialchars($imgUrl, ENT_QUOTES, "UTF-8") ?>" 
+                                            alt="Imagen del curso" 
+                                            style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem;"
+                                            onerror="this.onerror=null; this.style.display='none';">
                                     <?php endif; ?>
                                     <span class="social-house-badge"><?= htmlspecialchars($curso["category"] ?? "General", ENT_QUOTES, "UTF-8") ?></span>
                                     <h3 style="margin-top: 0.5rem;"><?= htmlspecialchars($curso["title"] ?? "", ENT_QUOTES, "UTF-8") ?></h3>
