@@ -30,6 +30,7 @@ $permisosPorRol = [
         "formacion",
     ],
     "Encargado de Voluntariado" => [
+        "dashboard", // 🛡️ Exclusivo para directiva central
         "usuarios",
         "catastro",
         "inventario",
@@ -38,6 +39,7 @@ $permisosPorRol = [
         "formacion",
     ],
     "Administración" => [
+        "dashboard", // 🛡️ Exclusivo para directiva central
         "usuarios",
         "catastro",
         "inventario",
